@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Impact Login - Furtive Hermes</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#FFFFFF">
+  
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="/assets/images/favicon/launcher_icon.png">
+  <link rel="apple-touch-icon" href="/assets/images/favicon/launcher_icon.png">
+  
+  <!-- iOS Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Furtive APK Impact">
+  
+  <!-- Navegador Modo Claro -->
+  <meta name="color-scheme" content="light">
+
+  <link rel="preload"
+        href="assets/animation/llama.json"
+        as="fetch"
+        crossorigin="anonymous">
+
+  <link rel="preload"
+        href="assets/images/wallpaperAndroid/fondo_pendiente.jpg"
+        as="image">
+
+  <script src="assets/scripts/js/lottie.min.js"></script>
+  <script src="https://kit.fontawesome.com/67821f8363.js" crossorigin="anonymous"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body{
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        linear-gradient(rgba(0,0,0,0.18), rgba(0,0,0,0.56)),
+        #050505;
+      background-color: #050505;
+      position: relative;
+    }
+
+    body::before{
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(143,255,0,.06), transparent 22%),
+        radial-gradient(circle at 50% 72%, rgba(255,0,0,.08), transparent 32%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .login-app {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100dvh;
+      padding: 52px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .header-wrap {
+      margin-top: 34px;
+      margin-bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .header-logo {
+      width: fit-content;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px;
+      border-radius: 22px;
+      border: 1.6px solid rgba(108,255,36,0.45);
+      background: linear-gradient(
+        180deg,
+        rgba(19,35,18,0.44) 0%,
+        rgba(7,15,8,0.30) 100%
+      );
+      box-shadow:
+        0 0 0 1px rgba(145,255,68,0.08) inset,
+        0 0 18px rgba(86,255,0,0.12),
+        0 10px 40px rgba(0,0,0,0.35);
+      backdrop-filter: blur(8px) saturate(120%);
+      -webkit-backdrop-filter: blur(8px) saturate(120%);
+      position: relative;
+      z-index: 2;
+      margin-inline: auto;
+      overflow: visible;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.8rem, 8vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      color: #53ff21;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 6px rgba(95,255,39,0.42),
+        0 0 18px rgba(95,255,39,0.18);
+      position: relative;
+      z-index: 3;
+    }
+
+    .impact-i {
+      position: relative;
+      display: inline-block;
+    }
+
+    #llama-anim{
+      width: 230px;
+      height: 190px;
+      position: absolute;
+      left: -6px;
+      top: 68%;
+      transform: translate(-72%, -50%);
+      pointer-events: none;
+      overflow: hidden;
+      clip-path: ellipse(108px 80px at 62% 54%);
+      z-index: 1;
+      opacity: 1;
+    }
+
+    .form-wrap{
+      margin-top: 82px;
+      padding-inline: 0;
+    }
+
+    .form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      z-index: 3;
+      padding-bottom: 6px;
+    }
+
+    .input-group {
+      position: relative;
+      width: 100%;
+    }
+
+    .input-icon{
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255,255,255,0.78);
+      font-size: 16px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    input {
+      width: 100%;
+      padding: 16px 16px 16px 46px;
+      border-radius: 14px;
+      border: 1px solid rgba(115,255,46,0.10);
+      font-size: 15px;
+      outline: none;
+      background: rgba(10, 16, 10, 0.58);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform .12s ease, box-shadow .15s ease;
+    }
+
+    input:focus {
+      outline: none !important;
+      border-color: rgba(115, 255, 46, 0.96) !important;
+      box-shadow:
+        0 0 0 1px rgba(157, 231, 92, 0.45) inset,
+        0 0 18px rgba(157, 231, 92, 0.55),
+        0 0 30px rgba(157, 231, 92, 0.15);
+      transform: translateY(-1px);
+    }
+
+    input::placeholder{
+      color: rgba(255,255,255,0.45);
+    }
+
+    input.error {
+      border: 1.5px solid #ff5f5f;
+    }
+
+    .error-message {
+      color: #ff7d7d;
+      font-size: 13px;
+      text-align: left;
+      margin-top: 6px;
+      padding-left: 5px;
+      opacity: 0;
+      transform: translateX(-5px);
+      transition: all .2s;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .error-message.show {
+      opacity: 1;
+      transform: translateX(0);
+      height: auto;
+    }
+
+    .password {
+      position: relative;
+    }
+
+    .password input {
+      padding-right: 50px;
+    }
+
+    .toggle-pass{
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      transform: translateY(-50%);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      color: rgba(255,255,255,0.68);
+      z-index: 3;
+    }
+
+    .toggle-pass i{
+      font-size: 17px;
+    }
+
+    .btn-login {
+      width: 100%;
+      min-height: 60px;
+      border: none;
+      padding: 17px 28px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #6b7d38;
+      border-radius: 18px;
+      cursor: pointer;
+      white-space: nowrap;
+      background: #ffffff;
+      box-shadow:
+        0 0 0 1px rgba(157, 231, 92, 0.45) inset,
+        0 0 18px rgba(157, 231, 92, 0.55),
+        0 0 30px rgba(157, 231, 92, 0.15);
+      transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .btn-login:hover{
+      transform: translateY(-1px);
+      filter: brightness(1.02);
+    }
+
+    .btn-login:active{
+      transform: scale(0.985);
+      filter: brightness(0.98);
+    }
+
+    .register-box {
+      margin-top: 6px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.70);
+      font-weight: 600;
+    }
+
+    .register {
+      color: #68ff31;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .screen-loader {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      background: #000000;
+      z-index: 99999;
+    }
+
+    .screen-loader.show {
+      display: flex;
+    }
+
+    .screen-loader-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .green-spinner {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 5px solid rgba(77, 255, 0, 0.14);
+      border-top-color: #4dff00;
+      border-right-color: #4dff00;
+      box-shadow:
+        0 0 10px rgba(77,255,0,0.32),
+        0 0 22px rgba(77,255,0,0.14);
+      animation: spin-green 0.9s linear infinite;
+    }
+
+    .loader-text {
+      color: #53ff21;
+      font-size: clamp(1rem, 2.8vw, 1.15rem);
+      font-weight: 700;
+      text-shadow:
+        0 0 6px rgba(83,255,33,0.20),
+        0 0 14px rgba(83,255,33,0.10);
+    }
+
+    @keyframes spin-green {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 390px){
+      .login-app{
+        padding: 46px 16px 22px;
+      }
+
+      .header-wrap{
+        margin-top: 40px;
+      }
+
+      .header-logo{
+        min-height: 74px;
+        padding: 12px 14px;
+      }
+
+      h1{
+        font-size: clamp(2.9rem, 9vw, 4rem);
+      }
+
+      #llama-anim{
+        width: 280px;
+        height: 230px;
+        left: 68px;
+        top: 62%;
+        transform: translate(-78%, -50%);
+        clip-path: ellipse(130px 96px at 64% 56%);
+      }
+
+      .form-wrap{
+        margin-top: 92px;
+      }
+
+      .green-spinner {
+        width: 50px;
+        height: 50px;
+        border-width: 4px;
+      }
+
+      .loader-text {
+        font-size: 1.05rem;
+      }
+
+      .btn-login{
+        min-height: 58px;
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-app">
+    <div>
+      <div class="header-wrap">
+        <div class="header-logo">
+          <h1>
+            <span class="impact-i">I<span id="llama-anim"></span></span>MPACT
+          </h1>
+        </div>
+      </div>
+
+      <div class="form-wrap">
+        <div class="form">
+          <div class="input-group">
+            <i class="fa-regular fa-envelope input-icon"></i>
+            <input type="email" id="email" placeholder="Email" oninput="clearError('email')" />
+            <div class="error-message" id="email-error"></div>
+          </div>
+
+          <div class="input-group">
+            <div class="password">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="pass" placeholder="Contraseña" oninput="clearError('pass')" />
+              <span class="toggle-pass" onclick="togglePass()">
+                <i id="eye-icon" class="fa-regular fa-eye"></i>
+              </span>
+            </div>
+            <div class="error-message" id="pass-error"></div>
+          </div>
+
+          <button class="btn-login" onclick="login()">
+            Ingresar
+          </button>
+
+          <div class="register-box">
+            ¿No tienes cuenta? <a href="#" class="register">Registrarse</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-loader" class="screen-loader">
+    <div class="screen-loader-box">
+      <div class="green-spinner"></div>
+      <div class="loader-text">Ingresando...</div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const defaultBg = 'assets/images/wallpaperAndroid/fondo_pendiente.jpg';
+
+      try {
+        const savedEmail = localStorage.getItem('impact_email');
+        if (savedEmail) document.getElementById('email').value = savedEmail;
+      } catch (e) {
+        console.error(e);
+      }
+
+      let savedBackground = defaultBg;
+
+      try {
+        savedBackground = localStorage.getItem('fondo_login') || defaultBg;
+      } catch (e) {
+        console.error(e);
+        savedBackground = defaultBg;
+      }
+
+      function applyLoginBackground(bg) {
+        document.body.style.background = `
+          linear-gradient(rgba(0,0,0,0.18), rgba(0,0,0,0.56)),
+          url("${bg}") center center / cover no-repeat
+        `;
+        document.body.style.backgroundColor = "#050505";
+      }
+
+      const bgImg = new Image();
+      bgImg.onload = () => {
+        applyLoginBackground(savedBackground);
+      };
+      bgImg.onerror = () => {
+        applyLoginBackground(defaultBg);
+        try {
+          localStorage.setItem('fondo_login', defaultBg);
+        } catch (e) {
+          console.error(e);
+        }
+      };
+      bgImg.src = savedBackground;
+
+      fetch('assets/animation/llama.json', { mode: 'cors' })
+        .then(r => r.json())
+        .then(animationData => {
+          if (window.lottie) {
+            lottie.loadAnimation({
+              container: document.getElementById('llama-anim'),
+              renderer: 'svg',
+              loop: true,
+              autoplay: true,
+              animationData,
+              rendererSettings: { progressiveLoad: true }
+            });
+          }
+        })
+        .catch(err => {
+          console.error('Error precargando llama:', err);
+
+          try {
+            if (window.lottie) {
+              lottie.loadAnimation({
+                container: document.getElementById('llama-anim'),
+                renderer: 'svg',
+                loop: true,
+                autoplay: true,
+                path: 'assets/animation/llama.json',
+                rendererSettings: { progressiveLoad: true }
+              });
+            }
+          } catch (e) {
+            console.error('Error cargando llama:', e);
+          }
+        });
+    });
+
+    function togglePass() {
+      const p = document.getElementById('pass');
+      const eyeIcon = document.getElementById('eye-icon');
+
+      if (p.type === 'password') {
+        p.type = 'text';
+        eyeIcon.className = 'fa-regular fa-eye-slash';
+      } else {
+        p.type = 'password';
+        eyeIcon.className = 'fa-regular fa-eye';
+      }
+    }
+
+    function clearError(inputId) {
+      const input = document.getElementById(inputId);
+      input.classList.remove('error');
+      const error = document.getElementById(inputId + '-error');
+      error.classList.remove('show');
+    }
+
+    function showError(inputId, messageId, msg) {
+      const input = document.getElementById(inputId);
+      input.classList.add('error');
+      const error = document.getElementById(messageId);
+      error.textContent = msg;
+      error.classList.add('show');
+    }
+
+    function showScreenLoader() {
+      document.getElementById('screen-loader').classList.add('show');
+    }
+
+    function login() {
+      const _k = ['value','trim','getElementById'];
+      const _c = ['ZnVydGl2ZS5hcGtAcHJvdG9uLm1l','MTIz'];
+
+      const email = document[_k[2]]('email')[_k[0]][_k[1]]();
+      const pass  = document[_k[2]]('pass')[_k[0]];
+
+      clearError('email');
+      clearError('pass');
+
+      let valid = true;
+      if (!email) { showError('email','email-error','El email es requerido'); valid = false; }
+      if (!pass)  { showError('pass','pass-error','La contraseña es requerida'); valid = false; }
+      if (!valid) return;
+
+      try {
+        localStorage.setItem('impact_email', email);
+      } catch (e) {
+        console.error(e);
+      }
+
+      const realEmail = atob(_c[0]);
+      const realPass  = atob(_c[1]);
+
+      const isValid = (email === realEmail && pass === realPass);
+
+      if (isValid) {
+        showScreenLoader();
+        setTimeout(() => {
+          window.location.href = 'registro.html';
+        }, 2000);
+      } else {
+        showError('email','email-error','Email o contraseña incorrectos');
+        showError('pass','pass-error','Email o contraseña incorrectos');
+      }
+    }
+  </script>
+</body>
+</html>

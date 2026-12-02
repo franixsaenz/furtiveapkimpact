@@ -1,0 +1,55 @@
+/* Version Celeste */
+#texto-superpuesto {
+    position: absolute; /* Posiciona el elemento de forma absoluta respecto a su contenedor más cercano con posición relativa */
+    top: 67%; /* Coloca el borde superior del elemento al 67% desde la parte superior del contenedor */
+    left: 48%; /* Coloca el borde izquierdo del elemento al 48% desde la izquierda del contenedor */
+    transform: translate(-50%, -50%); /* Ajusta el elemento para que su centro quede en la posición definida por top y left */
+    font-size: 1.2em; /* Define el tamaño de la fuente como 1.2 veces el tamaño base */
+    color: rgb(255, 255, 255); /* Establece el color del texto en blanco */
+    font-weight: 700; /* Hace que el texto sea en negrita */
+}
+
+/* Version Amarilla */
+#texto-superpuesto {
+    position: absolute; /* Posicionamiento absoluto respecto al contenedor */
+    top: 67%; /* Posición vertical al 67% del contenedor */
+    left: 48%; /* Posición horizontal al 48% del contenedor */
+    transform: translate(-50%, -50%); /* Centra el elemento en la posición especificada */
+    font-size: 1.2em; /* Tamaño de fuente ligeramente mayor a la base */
+    color: black; /* Color del texto en negro */
+    font-weight: 700; /* Texto en negrita */
+}
+
+/* Version Celeste */
+#content {
+    position: relative; /* Posicionamiento relativo, permite posicionar elementos hijos absolutamente respecto a este */
+    padding: 0px 18px 9% 18px; /* Espaciado interno: arriba 0px, derecha 18px, abajo 9%, izquierda 18px */
+    width: 82%; /* Ancho del elemento: 82% del contenedor padre */
+    z-index: 9999; /* Nivel en la capa de apilamiento para superponer otros elementos */
+    white-space: nowrap; /* El texto no se ajustará a varias líneas, permanecerá en una sola línea */
+    display: inline-grid; /* Se muestra como una cuadrícula en línea */
+    box-shadow: 0 0 12px 2px rgba(0, 0, 0, 0.8); /* Sombra alrededor del elemento */
+    margin-left: 5%; /* Margen izquierdo del 5% para desplazarlo a la derecha */
+    margin-top: -2%; /* Margen superior negativo para desplazarlo hacia arriba */
+    height: 65vh; /* La altura es el 65% de la altura de la ventana del navegador */
+    background-color: white; /* Fondo blanco */
+}
+
+/* Version Amarilla */
+#content {
+    position: relative; /* Posición relativa para permitir posicionar elementos hijos absolutos si es necesario */
+    padding: 20px 18px 30px 18px; /* Espaciado interno: arriba 20px, derecha 18px, abajo 30px, izquierda 18px */
+    width: 82%; /* Ancho del 82% del contenedor padre */
+    z-index: 9999; /* Nivel alto en la capa de apilamiento */
+    white-space: normal; /* Texto se ajusta a varias líneas si es necesario */
+    display: flex; /* Usa Flexbox para la distribución de contenido */
+    flex-direction: column; /* Los hijos se apilan en columna */
+    box-shadow: 0 0 12px 2px rgba(0, 0, 0, 0.8); /* Sombra alrededor del elemento */
+    margin: 5% auto 0 auto; /* Márgenes: arriba 5%, centrado horizontal, abajo 0 */
+    min-height: 65vh; /* Altura mínima del 65% de la ventana del navegador */
+    max-height: 90vh; /* Altura máxima del 90% de la ventana */
+    background-color: white; /* Fondo blanco */
+    border-radius: 8px; /* Bordes redondeados */
+    overflow: hidden; /* Oculta contenido que desborda los límites del elemento */
+    margin-left: 4%; /* Margen izquierdo adicional del 4% */
+}

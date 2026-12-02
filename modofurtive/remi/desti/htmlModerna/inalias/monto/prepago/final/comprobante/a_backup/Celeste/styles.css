@@ -1,0 +1,459 @@
+@font-face {
+	font-family: 'Proxima Nova';
+	src: url('ProximaNovaRegular.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+
+}
+
+@font-face {
+	font-family: 'Proxima Nova';
+	src: url('ProximaNovaSemibold.ttf') format('truetype');
+	font-weight: 600;
+	/* Semi-bold */
+	font-style: normal;
+}
+
+@font-face {
+	font-family: 'Proxima Nova';
+	src: url('ProximaNovaBold.ttf') format('truetype');
+	font-weight: 900;
+	font-style: normal;
+}
+
+
+body {
+	font-family: 'Proxima Nova', sans-serif;
+	margin: 0;
+	overflow: hidden;
+}
+
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    z-index: 10000;
+}
+
+/* Mejora para el spinner */
+.spinner {
+    margin: 0 auto;
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    position: absolute; 
+    transform: translate(-50%, -50%);
+}
+
+/* Asegurarnos que el contenido está bien renderizado antes de mostrarlo */
+#content, #encabezado {
+    transform: translateZ(0);
+}
+
+ 
+
+@keyframes spin {
+	0% {
+		transform: rotate(0deg);
+	}
+
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+#encabezado {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	margin-bottom: 12px;
+}
+
+#cabecera {
+	width: 100%;
+	height: 100%;
+}
+
+#texto-superpuesto {
+	position: absolute;
+	top: 67%;
+	left: 48%;
+	transform: translate(-50%, -50%);
+	font-size: 1.2em;
+	color: rgb(255, 255, 255);
+	font-weight: 700;
+}
+
+#texto-superpuesto span {
+	font-size: 18px;
+}
+
+#logo {
+	width: 34%;
+	margin: 10% 0% 0% -1%;
+}
+
+
+#content {
+    position: relative;
+    padding: 0px 18px 9% 18px;
+    width: 82%;
+    z-index: 9999;
+    white-space: nowrap;
+    display: inline-grid;
+    box-shadow: 0 0 12px 2px rgba(0, 0, 0, 0.8);
+    margin-left: 5%;
+    margin-top: -2%;
+    height: 65vh;
+    background-color: white;
+}
+
+#content::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('mAgua.svg') center/cover no-repeat;
+    /* Este gradiente hará que la imagen se desvanezca de arriba hacia abajo */
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 100%);
+    z-index: -1;
+}
+
+#data {
+	display: flex;
+}
+
+#data #imgV img {
+	width: 7%;
+}
+
+
+
+#d1 {
+	top: 59%;
+	position: relative;
+}
+
+#d2 {
+	font-weight: 600;
+	top: 113%;
+	position: relative;
+	font-size:1.41em;  
+}
+
+#d3 {
+	top: 132%;
+    position: relative;
+    font-weight: normal;
+}
+
+#d4 {
+	margin-top: 10%;
+	margin-left: 2%;
+}
+
+#d5 {
+	margin-top: 0%;
+	margin-left: 2%;
+}
+
+#d6 {
+	margin-top: 1%;
+	margin-left: 2%;
+}
+
+#d7 {
+	margin-top: 0%;
+	margin-left: 2%;
+}
+
+#d8 {
+	margin-top: 6%;
+	margin-left: 2%;
+}
+
+#d9 {
+	margin-top: 0%;
+	margin-left: 2%;
+}
+
+#d10 {
+	margin-top: 0%;
+	margin-left: 2%;
+}
+
+#d11 {
+	margin-top: 0%;
+	margin-left: 2%;
+}
+
+#d12 {
+	margin-top: 0%;
+	margin-left: 2%;
+}
+
+h1 {
+	font-size: 19px;
+
+}
+
+#fecha {
+	font-size: 0.7em;
+	left: 1%;
+	position: relative;
+	font-weight: normal;
+}
+
+
+
+
+.circle {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+
+}
+
+.blue {
+	background-color: #009fe3;
+	width: 6px;
+	height: 6px;
+}
+
+
+
+#contenedor {
+
+	display: block;
+	align-items: center;
+	justify-content: center;
+	font-family: 'Proxima Nova', sans-serif;
+	margin: 5%;
+	padding: 5%;
+	box-shadow: 0 0 12px 2px rgba(0, 0, 0, 0.8);
+	/* overflow: hidden; */
+}
+
+
+
+#div1 img {
+	width: 50%;
+	margin-bottom: 2%;
+}
+
+
+#div2 {
+	position: relative;
+	padding: 3% 10%;
+
+}
+
+
+
+
+
+hr {
+	position: relative;
+	opacity: 0.6;
+	width: 97%;
+	border: none;
+	border-top: 1px solid #a2a2a24d;
+}
+
+
+
+#div3 {
+	position: relative;
+	padding: 3% 10%;
+
+}
+
+
+
+#div4 {
+	position: relative;
+	padding: 3% 10%;
+
+}
+
+
+
+/* ANIMACION NOTIFICACION */
+
+
+.circle-container {
+	margin-left: 2%;
+	justify-content: center;
+	align-items: center;
+	position: fixed;
+	z-index: 99999999;
+	width: 96%;
+}
+
+.conte {
+	opacity: 0;
+	position: relative;
+	border-radius: 19px;
+	height: 58px;
+	display: flex;
+	animation: aparecer 0.3s 4s linear forwards;
+	margin-top: 8%;
+	width: auto;
+	justify-content: space-between;
+}
+
+
+.circle-image {
+	width: 25px;
+	height: 25px;
+	border-radius: 50%;
+	margin-left: 3px;
+	margin-top: 10px;
+}
+
+.circle {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	margin-left: 2%;
+	margin-top: 2%;
+	margin-right: 2%;
+}
+
+
+
+.text {
+	font-family: 'Proxima Nova', sans-serif;
+	padding-top: 11px;
+	padding-right: 33px;
+	font-size: 14px;
+	color: white;
+	white-space: nowrap;
+	overflow: hidden;
+	margin-left: 12%;
+	position: absolute;
+}
+
+.logo2 {
+	margin-left: 4%;
+	margin-right: 4%;
+	margin-top: 5%;
+}
+
+.logo2 img {
+	width: 45px;
+	height: 25px;
+}
+
+#horaNoti {
+	font-size: 10px;
+	color: #b9b9b9;
+}
+
+#des {
+	color: #b9b9b9;
+}
+
+
+@keyframes aparecer {
+	0% {
+		opacity: 0;
+		background-color: #0000;
+
+	}
+
+	100% {
+		opacity: 1;
+		background-color: #000000d4;
+		width: auto;
+	}
+}
+
+
+
+
+
+
+.fade-out {
+	animation: chau 0.5s !important;
+
+
+}
+
+
+@keyframes chau {
+	0% {
+		opacity: 1;
+		left: 0%;
+	}
+
+	100% {
+		opacity: 0;
+		left: 100%;
+	}
+}
+
+
+
+
+
+
+/* Agrega esto a tu archivo CSS */
+.info-container {
+	display: flex;
+	position: relative;
+	margin-bottom: 0;
+	top: 38%;
+	font-weight: normal;
+}
+
+.circle-wrapper {
+	position: relative;
+	width: 12px;
+	flex-shrink: 0;
+}
+
+.circle.blue {
+	background-color: #009fe3;
+	width: 6px;
+	height: 6px;
+	position: absolute;
+	top: 14px;
+	/* Ajustar a la altura exacta de la palabra "De" */
+	left: 0;
+}
+
+.linea-vertical {
+	position: absolute;
+	background-color: #a2a2a26e;
+	width: 1px;
+	height: 111%;
+	left: 2px;
+	top: 18%;
+	z-index: -1;
+}
+
+
+#info-enviador {
+	font-size: 0.7em;
+	line-height: 1.4;
+}
+
+#info-recibidor {
+	font-size: 0.7em;
+	line-height: 1.4;
+}
+
+#d4,
+#d8 {
+	margin-top: 10px;
+}

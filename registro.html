@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>Registro Impact - Furtive Hermes</title>
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FFFFFF">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="/assets/images/favicon/launcher_icon.png">
+    <link rel="apple-touch-icon" href="/assets/images/favicon/launcher_icon.png">
+    
+    <!-- iOS Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Furtive APK Impact">
+    
+    <!-- Navegador Modo Claro -->
+    <meta name="color-scheme" content="light">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+    <script src="https://kit.fontawesome.com/67821f8363.js" crossorigin="anonymous"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        -webkit-tap-highlight-color: transparent
+      }
+
+      a,
+      button,
+      input,
+      select,
+      textarea,
+      div,
+      span {
+        -webkit-tap-highlight-color: transparent
+      }
+
+      button:focus,
+      button:active,
+      a:focus,
+      a:active,
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        box-shadow: none
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        background: #f0f2f5;
+        color: #1c1c1e;
+        margin: 0;
+        padding: 20px;
+        transition: background .3s, color .3s
+      }
+
+      .hidden {
+        display: none !important
+      }
+
+      .view-container {
+        max-width: 600px;
+        margin: 0 auto;
+        transition: background .3s
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        gap: 8px;
+        flex-wrap: wrap
+      }
+
+      .config-btn,
+      .export-btn,
+      .import-btn {
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font-size: 22px;
+        line-height: 1;
+        padding: 6px 8px;
+        border-radius: 8px
+      }
+
+      .config-btn:hover,
+      .export-btn:hover,
+      .import-btn:hover {
+        background: rgba(0, 0, 0, .06)
+      }
+
+      .user-header {
+        text-align: center;
+        margin-bottom: 24px;
+        background: #fff;
+        padding: 18px;
+        border-radius: 16px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, .10);
+        border: 1px solid rgba(0, 0, 0, .05)
+      }
+
+      .user-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 10px;
+        border: 3px solid #87df3e
+      }
+
+      .user-name {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1c1c1e;
+        margin: 0
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        gap: 10px;
+        flex-wrap: wrap
+      }
+
+      .section-title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: .01em
+      }
+
+      .green-title {
+        color: #59a81f
+      }
+
+      .add-btn {
+        background: #8fd63f;
+        color: #fff;
+        border: none;
+        padding: 6px 10px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 20px;
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, .10)
+      }
+
+      .search-box {
+        width: 100%;
+        margin-bottom: 12px
+      }
+
+      .search-row {
+        display: flex;
+        gap: 8px;
+        align-items: center
+      }
+
+      .search-box input {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid #d7dce3;
+        background: #fff;
+        font-size: 15px
+      }
+
+      .mode-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 8px 0 28px 0
+      }
+
+      button.mini-btn.btn-buscar {
+        background: #7fc8ff !important;
+        color: #000 !important;
+        font-size: 17px !important;
+        font-weight: 800 !important;
+        min-width: 104px !important;
+        height: 42px !important;
+        padding: 0 16px !important;
+      }
+
+      button.mini-btn.btn-buscar:hover {
+        background: #58b7ff !important;
+      }
+
+      .dark-mode button.mini-btn.btn-buscar {
+        background: #7fc8ff !important;
+        color: #000 !important;
+      }
+
+      .dark-mode button.mini-btn.btn-buscar:hover {
+        background: #58b7ff !important;
+      }
+
+      .dni-status {
+        display: block;
+        margin-top: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #666;
+        min-height: 16px;
+      }
+
+      .dni-status.buscando {
+        color: #7fc8ff;
+      }
+
+      .dni-status.ok {
+        color: #16a34a;
+      }
+
+      .dni-status.error {
+        color: #dc2626;
+      }
+
+      .btn-mode {
+        width: 100%;
+        min-height: 62px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: .03em;
+        cursor: pointer;
+        transition: background .15s ease, transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+        border: none
+      }
+
+      .btn-mode i {
+        font-size: 16px
+      }
+
+      .mode-icon-blue {
+        color: #8ea2ff
+      }
+
+      .btn-furtive {
+        background: #fff;
+        color: #6aa52f;
+        border: none;
+        box-shadow: 0 0 0 1px rgba(157, 231, 92, .45) inset, 0 0 18px rgba(157, 231, 92, .38), 0 0 30px rgba(157, 231, 92, .12)
+      }
+
+      .btn-rapido {
+        background: #fff;
+        color: #5b6470;
+        border: 2px solid #a0dd5b
+      }
+
+      .btn-mode:hover:enabled {
+        transform: translateY(-1px)
+      }
+
+      .btn-furtive:hover:enabled {
+        background: #fbfff6;
+        box-shadow: 0 0 0 1px rgba(157, 231, 92, .55) inset, 0 0 22px rgba(157, 231, 92, .48), 0 0 34px rgba(157, 231, 92, .16)
+      }
+
+      .btn-rapido:hover:enabled {
+        background: #f6f8fb
+      }
+
+      .btn-mode:disabled {
+        background: #d9dde3;
+        color: #7b818c;
+        border: none;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+        opacity: 1
+      }
+
+      .profile-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #fff;
+        padding: 15px 18px;
+        border-radius: 14px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+        cursor: pointer;
+        transition: background .3s, border-color .15s ease, box-shadow .15s ease;
+        border: 2px solid rgba(0, 0, 0, .05);
+        gap: 10px
+      }
+
+      .profile-card:hover {
+        box-shadow: 0 6px 16px rgba(0, 0, 0, .12)
+      }
+
+      .profile-card.selected {
+        border: 2px solid #4dff00;
+        background: #f1ffe3
+      }
+
+      .profile-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        min-width: 0
+      }
+
+      .profile-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid rgba(0, 0, 0, .08);
+        flex-shrink: 0
+      }
+
+      .profile-text {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0
+      }
+
+      .profile-text strong {
+        font-size: 16px;
+        color: #1c1c1e
+      }
+
+      .profile-text span {
+        font-size: 13px;
+        color: #444;
+        word-break: break-word
+      }
+
+      .profile-text span.tag {
+        background: transparent !important;
+        border: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        display: inline !important;
+        width: auto !important;
+        min-width: 0 !important;
+        box-shadow: none !important;
+        line-height: 1.1;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: .05em;
+      }
+
+      .profile-text span.tag-white {
+        color: #000 !important;
+      }
+
+      .profile-text span.tag-green {
+        color: #73b92e !important;
+      }
+
+      .dark-mode .profile-text span.tag-white {
+        color: #fff !important;
+      }
+
+      .profile-actions {
+        display: flex;
+        gap: 8px;
+        flex-shrink: 0;
+        align-items: center
+      }
+
+      .action-btn {
+        border: none;
+        padding: 8px;
+        border-radius: 8px;
+        cursor: pointer;
+        color: #fff;
+        font-size: 18px;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent !important
+      }
+
+      .edit-btn:hover,
+      .delete-btn:hover,
+      .fav-btn:hover,
+      .dup-btn:hover {
+        background: rgba(0, 0, 0, .08) !important
+      }
+
+      .empty-box {
+        padding: 18px 16px;
+        text-align: center;
+        color: #555;
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, .08);
+        border-radius: 14px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, .06);
+        font-weight: 600
+      }
+
+      .info-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 18px 0;
+        color: #555;
+        font-size: 15px;
+        font-weight: 600;
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, .08);
+        border-radius: 14px;
+        padding: 18px 16px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, .06)
+      }
+
+      .info-stack {
+        font-size: 10px;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0
+      }
+
+      .info-text {
+        flex: 1;
+        text-align: center;
+        margin-right: 20px
+      }
+
+      .info-circle-bg {
+        color: #d6d6d8
+      }
+
+      .info-i {
+        color: #666;
+        font-size: 12px
+      }
+
+      .form-header {
+        background: linear-gradient(to top, #6ed63b 0%, #90df49 100%);
+        color: #132100;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 14px 14px 0 0;
+        font-weight: 800
+      }
+
+      .form-content {
+        background: #fff;
+        padding: 20px;
+        border-radius: 0 0 14px 14px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, .10);
+        border: 1px solid rgba(0, 0, 0, .05)
+      }
+
+      .form-group {
+        margin-bottom: 18px
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 5px;
+        color: #1c1c1e
+      }
+
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d7dce3;
+        border-radius: 10px;
+        font-size: 16px;
+        background: #fff;
+        color: #1c1c1e
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        border-color: #9ee259;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(144, 223, 73, .15)
+      }
+
+      .form-group span {
+        font-size: 12px;
+        color: #666;
+        display: block;
+        margin-top: 4px
+      }
+
+      .btn-save {
+        background: #82cf39;
+        color: #152000;
+        border: none;
+        padding: 14px;
+        border-radius: 10px;
+        width: 48%;
+        font-size: 16px;
+        cursor: pointer;
+        margin-right: 4%;
+        font-weight: 800
+      }
+
+      .btn-cancel-form {
+        background: #ff6a61;
+        color: #fff;
+        border: none;
+        padding: 14px;
+        border-radius: 10px;
+        width: 48%;
+        font-size: 16px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .btn-cancel-form:hover {
+        background: #e85a52;
+      }
+
+      .mini-btn {
+        border: none;
+        border-radius: 10px;
+        padding: 10px 12px;
+        cursor: pointer;
+        font-weight: 800;
+        background: #eef2f7;
+        color: #20242a;
+      }
+
+      .mini-btn.btn-buscar {
+        background: #7fc8ff;
+        color: #000;
+        font-size: 17px;
+        font-weight: 800;
+        min-width: 104px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      .mini-btn.btn-buscar:hover {
+        background: #58b7ff;
+      }
+
+      .dark-mode .mini-btn.btn-buscar {
+        background: #7fc8ff;
+        color: #000;
+      }
+
+      .dark-mode .mini-btn.btn-buscar:hover {
+        background: #58b7ff;
+      }
+
+      .btn-text {
+        font-size: 17px;
+        font-weight: 800;
+        color: #000;
+      }
+
+      .btn-spinner {
+        width: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #hora-section {
+        background: #f7f8fa;
+        padding: 15px;
+        border-radius: 10px;
+        margin: 20px 0;
+        border-left: 4px solid #95df48
+      }
+
+      #hora-inputs {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px
+      }
+
+      #hora-inputs input {
+        width: 60px;
+        padding: 8px;
+        margin-right: 5px;
+        text-align: center
+      }
+
+      .hora-controls {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 10px;
+        font-size: 14px
+      }
+
+      .hora-activar {
+        color: #9be353;
+        cursor: pointer;
+        font-weight: bold
+      }
+
+      .hora-cancelar {
+        color: #ff7368;
+        cursor: pointer;
+        font-weight: bold
+      }
+
+      #config-modal,
+      #preview-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, .75);
+        z-index: 999;
+        display: none;
+        padding: 16px
+      }
+
+      .config-content,
+      .preview-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #fff;
+        padding: 30px;
+        border-radius: 20px;
+        max-width: 460px;
+        width: 92%;
+        text-align: center;
+        color: #1c1c1e;
+        border: 1px solid rgba(0, 0, 0, .06);
+        max-height: 92vh;
+        overflow: auto
+      }
+
+      .config-group {
+        margin-bottom: 20px;
+        text-align: left
+      }
+
+      .config-group label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 700
+      }
+
+      .config-group input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d7dce3;
+        border-radius: 8px;
+        background: #fff;
+        color: #1c1c1e
+      }
+
+      .btn-config {
+        background: #89d841;
+        color: #132100;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin: 0 5px;
+        font-weight: 800
+      }
+
+      .dark-mode {
+        background: #1f2124 !important;
+        color: #f2f2f7 !important
+      }
+
+      .dark-mode .config-btn:hover,
+      .dark-mode .export-btn:hover,
+      .dark-mode .import-btn:hover {
+        background: rgba(255, 255, 255, .08)
+      }
+
+      .dark-mode .user-header,
+      .dark-mode .profile-card,
+      .dark-mode .form-content,
+      .dark-mode .config-content,
+      .dark-mode .preview-content,
+      .dark-mode .empty-box,
+      .dark-mode .info-row,
+      .dark-mode #manual-json-box .form-content {
+        background: #3a3b3f;
+        color: #f2f2f7;
+        border-color: rgba(255, 255, 255, .06)
+      }
+
+      .dark-mode .user-name,
+      .dark-mode .profile-text strong,
+      .dark-mode .form-group label {
+        color: #f2f2f7
+      }
+
+      .dark-mode .green-title {
+        color: #c9ff84;
+        text-shadow: 0 0 10px rgba(154, 255, 92, .20)
+      }
+
+      .dark-mode .profile-text span:not(.tag-green) {
+        color: #e0e1e5
+      }
+
+      .dark-mode .profile-card.selected {
+        background: #4b4e53;
+        border-color: #4dff00;
+        box-shadow: 0 0 0 1px rgba(77, 255, 0, .25), 0 0 12px rgba(77, 255, 0, .18)
+      }
+
+      .dark-mode .profile-avatar {
+        border-color: rgba(255, 255, 255, .12)
+      }
+
+      .dark-mode .edit-btn:hover,
+      .dark-mode .delete-btn:hover,
+      .dark-mode .fav-btn:hover,
+      .dark-mode .dup-btn:hover {
+        background: rgba(255, 255, 255, .08) !important
+      }
+
+      .dark-mode .info-circle-bg {
+        color: #8d8d92
+      }
+
+      .dark-mode .info-i {
+        color: #f5f5f7
+      }
+
+      .dark-mode .btn-rapido {
+        background: #474a4f;
+        color: #efffdc;
+        border: 2px solid #a0dd5b
+      }
+
+      .dark-mode .btn-rapido:hover:enabled {
+        background: #404348
+      }
+
+      .dark-mode .btn-mode:disabled {
+        background: #55585e;
+        color: #d7d9de
+      }
+
+      .dark-mode #hora-section {
+        background: #45484d;
+        border-left-color: #9ee259
+      }
+
+      .dark-mode .form-group input,
+      .dark-mode .form-group select,
+      .dark-mode .config-group input,
+      .dark-mode .search-box input,
+      .dark-mode textarea {
+        background: #4a4d52;
+        border-color: #5a5d63;
+        color: #fff
+      }
+
+      .dark-mode .btn-cancel-form {
+        background: #ff6a61;
+        color: #fff;
+      }
+
+      .dark-mode .btn-cancel-form:hover {
+        background: #e85a52;
+      }
+
+      .dark-mode .mini-btn {
+        background: #56585d;
+        color: #efffdc
+      }
+
+      .dark-mode .receiver-cod-box,
+      .dark-mode .receiver-cod-box p,
+      .dark-mode .receiver-cod-box strong,
+      .dark-mode .receiver-cod-box span {
+        color: #000 !important;
+      }
+
+      .dark-mode .receiver-cod-box input {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #d7dce3 !important;
+      }
+
+      .search-row .mini-btn {
+        background: #ffe8a3;
+        color: #000;
+        border: none;
+        padding: 12px 14px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .search-row .mini-btn:hover {
+        background: #ffd86b;
+      }
+
+      .mini-btn.btn-limpiar {
+        background: #ffd54f;
+        color: #132100;
+        font-weight: 800;
+      }
+
+      .mini-btn.btn-limpiar:hover {
+        background: #ffca28;
+      }
+
+      .mini-btn.btn-cargar {
+        background: #89d841;
+        color: #132100;
+        font-weight: 800;
+      }
+
+      .mini-btn.btn-cargar:hover {
+        background: #78c92f;
+      }
+
+      @media (max-width:480px) {
+        body {
+          padding: 10px
+        }
+
+        .btn-save,
+        .btn-cancel-form {
+          width: 100%;
+          margin: 0 0 10px 0
+        }
+
+        .user-header {
+          padding: 16px
+        }
+
+        .btn-mode {
+          min-height: 60px;
+          font-size: 17px
+        }
+
+        .profile-card {
+          padding: 14px
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="config-modal">
+      <div class="config-content">
+        <h3 style="margin-top:0;">Configuracion</h3>
+        <div class="config-group" style="text-align:center;">
+          <label>Modo Visual:</label>
+          <button class="btn-config" onclick="setTheme('light')">Claro</button>
+          <button class="btn-config" onclick="setTheme('dark')">Oscuro</button>
+        </div>
+
+        <div class="config-group">
+          <label>Imagen Perfil (URL):</label>
+          <input type="url" id="config-avatar" placeholder="https://ejemplo.com/imagen.jpg">
+        </div>
+
+        <div class="config-group">
+          <label>Imágenes predefinidas:</label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            
+            <!-- Subir imagenes a la web https://i.ibb.co -->
+            <img src="https://i.ibb.co/5xf7NbwN/furtiveninja3.jpg" onclick="selectConfigAvatar(this.src)" style="width:60px;height:60px;object-fit:cover;border-radius:50%;cursor:pointer;border:2px solid #d7dce3;">
+            <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQEQx11t0aK_NluLkcakQpv4YrQtaG9Btv2_sc7ceCrp9JnzQXR" onclick="selectConfigAvatar(this.src)" style="width:60px;height:60px;object-fit:cover;border-radius:50%;cursor:pointer;border:2px solid #d7dce3;">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRS24VfSmaj8HQHBPMYziedOKTlmj4xlZzp4Cx4aHVMxg&s=10" onclick="selectConfigAvatar(this.src)" style="width:60px;height:60px;object-fit:cover;border-radius:50%;cursor:pointer;border:2px solid #d7dce3;">
+            <img src="https://png.pngtree.com/thumb_back/fh260/background/20251214/pngtree-hooded-ninja-with-two-katanas-surrounded-by-twisting-gray-smoke-under-image_20631093.webp" onclick="selectConfigAvatar(this.src)" style="width:60px;height:60px;object-fit:cover;border-radius:50%;cursor:pointer;border:2px solid #d7dce3;">
+            
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHL0wUU1EQ71CEMq-0yxqI0d1nRnvUBCb1yw&s" onclick="selectConfigAvatar(this.src)" style="width:60px;height:60px;object-fit:cover;border-radius:50%;cursor:pointer;border:2px solid #d7dce3;">
+            <img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQQpdDjsGmdYqixycJ1TZuhTJKyZYdNV5ZfWu0t3YMqBSKD2M1U" onclick="selectConfigAvatar(this.src)" style="width:60px;height:60px;object-fit:cover;border-radius:50%;cursor:pointer;border:2px solid #d7dce3;">
+            <img src="https://cdn.displate.com/artwork/460x640/2024-12-04/058f3e5b-7dd8-4b69-ab1b-8486f5d6028b.jpg" onclick="selectConfigAvatar(this.src)" style="width:60px;height:60px;object-fit:cover;border-radius:50%;cursor:pointer;border:2px solid #d7dce3;">
+            <img src="https://i.pinimg.com/474x/1a/c2/ef/1ac2ef26c6d0f14cd69183ba59e2c317.jpg" onclick="selectConfigAvatar(this.src)" style="width:60px;height:60px;object-fit:cover;border-radius:50%;cursor:pointer;border:2px solid #d7dce3;">
+            
+            <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/d125df43-37f9-4450-a601-50d3aa7fa501/dfq7f6g-f05ac3c0-0289-4060-9ddd-9cc3581fe325.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcL2QxMjVkZjQzLTM3ZjktNDQ1MC1hNjAxLTUwZDNhYTdmYTUwMVwvZGZxN2Y2Zy1mMDVhYzNjMC0wMjg5LTQwNjAtOWRkZC05Y2MzNTgxZmUzMjUucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.epTqH2IYDr-iJTktNbPTu4LQ0wxDbGC6mgcmFkE8d9E" onclick="selectConfigAvatar(this.src)" style="width:60px;height:60px;object-fit:cover;border-radius:50%;cursor:pointer;border:2px solid #d7dce3;">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fi.pinimg.com%2Foriginals%2Fe9%2Fc5%2Fa8%2Fe9c5a8f262095fbeb8526eab4467ed4a.jpg&f=1&nofb=1&ipt=4a10697a5b5dc843344f69cea4cd8cd23cd1c096148cb28c64558cd2376a3da7" onclick="selectConfigAvatar(this.src)" style="width:60px;height:60px;object-fit:cover;border-radius:50%;cursor:pointer;border:2px solid #d7dce3;">
+            <img src="https://i.ytimg.com/vi/Dfu5mAXy0J4/hq720.jpg?sqp=-oaymwE7CK4FEIIDSFryq4qpAy0IARUAAAAAGAElAADIQj0AgKJD8AEB-AH-DoACuAiKAgwIABABGFAgZShNMA8=&rs=AOn4CLA8wTmRtcHoYaihEf9ya8eFWt0aDQ" onclick="selectConfigAvatar(this.src)" style="width:60px;height:60px;object-fit:cover;border-radius:50%;cursor:pointer;border:2px solid #d7dce3;">           
+            <img src="https://assets-prd.ignimgs.com/2021/10/21/inside-job-button-1634775291080.jpg" onclick="selectConfigAvatar(this.src)" style="width:60px;height:60px;object-fit:cover;border-radius:50%;cursor:pointer;border:2px solid #d7dce3;">
+          
+          </div>
+        </div>      
+
+        <div class="config-group">
+          <label>Saludo Bienvenida:</label>
+          <input type="text" id="config-welcome" placeholder="Ej: Bienvenido Gran Maestro">
+        </div>
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap;">
+          <button class="btn-config" onclick="saveConfigChanges()" style="background:#82cf39;">Guardar</button>
+          <button class="btn-config" onclick="toggleConfig()" style="background:#ff5d52;color:#fff;">Cerrar</button>
+        </div>
+      </div>
+    </div>
+    <div id="preview-modal">
+      <div class="preview-content">
+        <h3 style="margin-top:0;">Vista previa</h3>
+        <div id="preview-body" style="text-align:left;"></div>
+        <div style="display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap;">
+          <button class="btn-config" onclick="confirmTransfer()" style="background:#82cf39;">Continuar</button>
+          <button class="btn-config" onclick="closePreview()" style="background:#ff5d52;color:#fff;">Cancelar</button>
+        </div>
+      </div>
+    </div>
+    <div id="view-manual" class="view-container hidden">
+      <div class="form-header">
+        <span>Importar / Exportar manual</span>
+        <button onclick="hideForms()" style="background:none;border:none;color:#132100;font-size:24px;font-weight:bold;">✕</button>
+      </div>
+
+      <div class="form-content">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <button class="mini-btn btn-limpiar" type="button" onclick="clearManualJson()">Limpiar</button>
+          <button class="mini-btn btn-cargar" type="button" onclick="loadCurrentJson()">Cargar JSON</button>
+        </div>
+
+        <textarea id="manual-json" style="width:100%;min-height:240px;padding:12px;border-radius:10px;border:1px solid #d7dce3;font-family:monospace;font-size:13px;" placeholder="Pega aquí el JSON para importar..."></textarea>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+          <button class="btn-save" type="button" style="flex:1;min-width:140px;" onclick="copyManualExport()">Copiar JSON</button>
+          <button class="btn-save" type="button" style="flex:1;min-width:140px;" onclick="importManualJSON()">Importar JSON</button>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <button class="btn-cancel-form" type="button" style="width:100%;" onclick="hideForms()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+    <div id="view-main" class="view-container">
+      <div class="top-actions">
+        <button class="config-btn" onclick="toggleConfig()" aria-label="Configuración" title="Configuración">
+          <i class="fa-solid fa-gear" style="color:#b7bbc2;"></i>
+        </button>
+        <button class="export-btn" onclick="exportProfiles()" aria-label="Exportar JSON" title="Exportar JSON">
+          <i class="fa-solid fa-file-export" style="color:#7fb8ff;"></i>
+        </button>
+        <label class="import-btn" aria-label="Importar JSON" title="Importar JSON" style="display:inline-flex;align-items:center;justify-content:center;">
+          <i class="fa-solid fa-file-import" style="color:#8fd63f;"></i>
+          <input type="file" id="import-file" accept="application/json" class="hidden" onchange="importProfiles(event)">
+        </label>
+      </div>
+      <div class="user-header" style="display:flex;align-items:center;gap:15px;text-align:left;">
+        <img src="assets/images/users/userenvia.png" class="user-avatar" onerror="this.src='https://via.placeholder.com/80'">
+        <div style="min-width:0;">
+          <div style="font-size:14px;color:#666;" id="user-email">Powered by Nexaia Group</div>
+          <h1 class="user-name" style="font-size:16px;margin:2px 0 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Bienvenido Nombre</h1>
+        </div>
+      </div>
+      <div class="info-row" id="selection-info">
+        <span class="fa-stack info-stack" aria-hidden="true">
+          <i class="fa-solid fa-circle fa-stack-2x info-circle-bg"></i>
+          <i class="fa-solid fa-info fa-stack-1x fa-inverse info-i"></i>
+        </span>
+        <span class="info-text">Selecciona perfiles para comenzar</span>
+      </div>
+
+      <div style="margin:8px 0 28px 0;">
+        <button class="btn-mode btn-rapido" type="button" onclick="irDirectoMovimientos()">
+          <i class="fa-solid fa-forward mode-icon-blue"></i>
+          <span>IR DIRECTO A MOVIMIENTOS</span>
+        </button>
+      </div>
+
+      <div class="mode-buttons hidden" id="mode-buttons">
+        <button class="btn-mode btn-furtive" id="btn-furtive" onclick="startTransfer('furtive')">
+          <i class="fa-solid fa-play mode-icon-blue"></i>
+          <span>MODO FURTIVE</span>
+        </button>
+        <button class="btn-mode btn-rapido" id="btn-rapido" onclick="startTransfer('rapido')">
+          <i class="fa-solid fa-bolt mode-icon-blue"></i>
+          <span>MODO RÁPIDO</span>
+        </button>
+      </div>
+      <div class="profile-section">
+        <div class="section-header">
+          <h3 class="section-title green-title">Quién Envia</h3>
+          <button class="add-btn" onclick="openSenderForm()">+</button>
+        </div>
+        <div class="search-box">
+          <div class="search-row">
+            <input type="text" id="sender-search" placeholder="Buscar remitentes..." oninput="loadLists()">
+            <button type="button" class="mini-btn" onclick="clearSearch('sender-search')">Limpiar</button>
+          </div>
+        </div>
+        <div id="sender-list" style="min-height:80px;">Cargando remitentes...</div>
+      </div>
+      <div class="profile-section" style="margin-top:30px;">
+        <div class="section-header">
+          <h3 class="section-title green-title">Quién Recibe</h3>
+          <button class="add-btn" onclick="openReceiverForm()">+</button>
+        </div>
+        <div class="search-box">
+          <div class="search-row">
+            <input type="text" id="receiver-search" placeholder="Buscar destinatarios..." oninput="loadLists()">
+            <button type="button" class="mini-btn" onclick="clearSearch('receiver-search')">Limpiar</button>
+          </div>
+        </div>
+        <div id="receiver-list" style="min-height:80px;">Cargando destinatarios...</div>
+      </div>
+    </div>
+    <div id="view-sender-form" class="view-container hidden">
+      <div class="form-header">
+        <span id="sender-form-title">Nuevo Remitente</span>
+        <button onclick="hideForms()" style="background:none;border:none;color:#132100;font-size:24px;font-weight:bold;">✕</button>
+      </div>
+      <div class="form-content">
+        <input type="hidden" id="sender-id">
+        <div class="form-group">
+          <label>DNI Impact:</label>
+          <div style="display:flex;gap:8px;align-items:stretch;">
+            <input type="text" id="sender-dni" placeholder="Ej: 20116694" maxlength="8" inputmode="numeric" pattern="[0-9]*" oninput="limitLength(this,8)" style="flex:1;">
+            <button type="button" class="mini-btn btn-buscar" id="sender-buscar-btn" onclick="buscarDni('sender')">Buscar</button>
+          </div>
+          <small id="sender-status" class="dni-status"></small>
+        </div>
+
+        <div class="form-group">
+          <label>Etiqueta: </label>
+          <input type="text" id="sender-etiqueta" placeholder="Ej: yo, empresa, titular, personal">
+          <span>(Opcional. Si lo deja vacío, se mostrará "yo".)</span>
+        </div>
+
+        <div class="form-group">
+          <label>Nombre:</label>
+          <input type="text" id="sender-name" placeholder="Ej: Juan Pérez">
+        </div>
+        <div class="form-group">
+          <label>CUIT: <span>(máx 11 dígitos)</span>
+          </label>
+          <input type="number" id="sender-cuit" placeholder="Ej: 12345678901" maxlength="11" oninput="limitLength(this,11)">
+        </div>
+        <div class="form-group">
+          <label>CBU/CVU: <span>(22 dígitos)</span>
+          </label>
+          <input type="number" id="sender-cbu" placeholder="1234567890123456789012" maxlength="22" oninput="limitLength(this,22)">
+        </div>
+        <div class="form-group">
+          <label>Saldo:</label>
+          <input type="text" id="sender-balance" value="500000">
+        </div>
+        <div class="form-group">
+          <label>Motivo:</label>
+          <input type="text" id="sender-motivo" value="varios">
+        </div>
+        <div id="hora-section">
+          <p style="margin:0 0 10px 0;">
+            <strong>Hora (Opcional)</strong>
+          </p>
+          <div id="hora-inputs">
+            <input type="number" id="hora-hh" min="0" max="23" placeholder="HH" disabled>
+            <span style="font-weight:bold;margin-right:5px;">:</span>
+            <input type="number" id="hora-mm" min="0" max="59" placeholder="MM" disabled>
+          </div>
+          <div class="hora-controls">
+            <span class="hora-activar" onclick="toggleHora(true)">activar</span>
+            <span class="hora-cancelar" onclick="toggleHora(false)">cancelar</span>
+          </div>
+          <p style="font-size:12px;color:#666;margin:0;">Personalizá la hora para que el comprobante tenga un horario diferente al actual.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-save" onclick="saveSender()">Guardar</button>
+          <button class="btn-cancel-form" onclick="hideForms()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+    <div id="view-receiver-form" class="view-container hidden">
+      <div class="form-header">
+        <span id="receiver-form-title">Nuevo Destinatario</span>
+        <button onclick="hideForms()" style="background:none;border:none;color:#132100;font-size:24px;font-weight:bold;">✕</button>
+      </div>
+      <div class="form-content">
+        <input type="hidden" id="receiver-id">
+
+        <div class="receiver-cod-box" style="background:#f7f8fa;padding:10px;border-radius:8px;margin-bottom:15px;border:1px solid rgba(0,0,0,.06);">
+          <p style="margin:0 0 5px 0;font-size:14px;"><strong>3 dígitos comprobante:</strong></p>
+          <input type="text" id="receiver-cod" value="644" maxlength="3" style="width:80px;padding:8px;border-radius:8px;">
+          <span style="font-size:12px;">Opcional para veracidad.</span>
+        </div>
+
+        <div class="form-group">
+          <label>DNI Impact:</label>
+          <div style="display:flex;gap:8px;align-items:stretch;">
+            <input type="text" id="receiver-dni" placeholder="Ej: 20116694" maxlength="8" inputmode="numeric" pattern="[0-9]*" oninput="limitLength(this,8)" style="flex:1;">
+            <button type="button" class="mini-btn btn-buscar" id="receiver-buscar-btn" onclick="buscarDni('receiver')">Buscar</button>
+          </div>
+          <small id="receiver-status" class="dni-status"></small>
+        </div>
+
+        <div class="form-group">
+          <label>Etiqueta:</label>
+          <input type="text" id="receiver-etiqueta" placeholder="Ej: cuenta real, empresa, titular, personal">
+          <span>(Opcional. Si lo deja vacío, se mostrará "cuenta real".)</span>
+        </div>
+
+        <div class="form-group">
+          <label>Nombre:</label>
+          <input type="text" id="receiver-name" placeholder="Ej: Jimena Perez">
+        </div>
+        <div class="form-group">
+          <label>Nombre Comprobante:</label>
+          <input type="text" id="receiver-name2">
+        </div>
+        <div class="form-group">
+          <label>Alias:</label>
+          <input type="text" id="receiver-alias" placeholder="Ej: jimena32">
+        </div>
+        <div class="form-group">
+          <label>CBU/CVU: <span>(22 dígitos)</span>
+          </label>
+          <input type="number" id="receiver-cbu" placeholder="1234567890123456789012" maxlength="22" oninput="limitLength(this,22)">
+        </div>
+        <div class="form-group">
+          <label>CUIT: <span>(máx 11 dígitos)</span>
+          </label>
+          <input type="number" id="receiver-cuit" placeholder="12345678901" maxlength="11" oninput="limitLength(this,11)">
+        </div>
+        <div class="form-group">
+          <label>Compañía:</label>
+          <div style="display:flex;gap:8px;align-items:stretch;">
+            <select id="wallet-select" style="flex:1;">
+              <option value="Mercado Pago">Mercado Pago</option>
+              <option value="Banco de la Nación Argentina">BNA+</option>
+              <option value="Cuenta DNI">Cuenta DNI</option>
+              <option value="Lemon">Lemon</option>
+              <option value="Banco Santander">Santander</option>
+              <option value="Personal Pay">Personal Pay</option>
+              <option value="Banco de Galicia">Galicia</option>
+              <option value="Banco de la Provincia de Buenos Aires">Banco Provincia Bs.As</option>
+              <option value="Naranja Digital Compañia Financiera S.A.">Naranja X</option>
+              <option value="Brubank">Brubank</option>
+              <option value="Banco Credicoop">Credicoop</option>
+              <option value="Belo">Belo</option>
+              <option value="URBANA">URBANA</option>
+              <option value="BBVA Argentina">BBVA</option>
+              <option value="Banco de la Provincia de Córdoba">Bancor</option>
+              <option value="Prex">Prex</option>
+              <option value="Telepagos S.A">Telepagos</option>
+              <option value="Wilobank">Wilobank</option>
+              <option value="Nuevo Banco de La Rioja">Banco la Rioja</option>
+              <option value="PAGO VIRTUAL DEL SUR SA">Pago Virtual Del Sur</option>
+              <option value="Banco Patagonia">Banco Patagonia</option>
+              <option value="Banco Supervielle">Banco Supervielle</option>
+              <option value="YONT">YONT</option>
+              <option value="Banco Macro">Banco Macro</option>
+              <option value="Claro Pay">Claro Pay</option>
+              <option value="Banco Industrial">Banco Industrial</option>
+              <option value="BANCO COINAG S.A.">BANCO COINAG S.A.</option>
+              <option value="Uala">Uala</option>
+              <option value="Banco del Sol">Banco del Sol</option>
+              <option value="Banco Ciudad">Banco Ciudad</option>
+              <option value="Digypayments">Digypayments</option>
+              <option value="Uala Bank S.A.U">Uala Bank S.A.U</option>
+              <option value="Wilobank S.a.">Wilobank S.a.</option>
+              <option value="ICBC">ICBC</option>
+            </select>
+            <input type="text" id="receiver-wallet-custom" placeholder="Escribe tu banco" class="hidden" style="flex:1;">
+            <button type="button" id="wallet-toggle-btn" onclick="toggleWalletMode()" style="padding:12px 14px;border:none;border-radius:8px;background:#89d841;color:#132100;cursor:pointer;min-width:70px;font-weight:800;">Otro</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Tipo:</label>
+          <input type="text" id="receiver-type" value="Cuenta digital">
+        </div>
+        <div class="form-group">
+          <label>Imagen:</label>
+          <input type="text" id="receiver-image" value="no" placeholder="Ej: https://.../imagen.jpg">
+          <span style="font-size:12px;">URL de imagen personalizada para este perfil (opcional).</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-save" onclick="saveReceiver()">Guardar</button>
+          <button class="btn-cancel-form" onclick="hideForms()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      const DB_NAME = 'perfilesDB';
+      const DB_VERSION = 3;
+      const STORE_SENDERS = 'senders';
+      const STORE_RECEIVERS = 'receivers';
+      let db, selectedSenderId = null,
+        selectedReceiverId = null,
+        pendingTransfer = null;
+      let savedConfig = null;
+      try {
+        savedConfig = JSON.parse(localStorage.getItem('config'));
+      } catch (e) {
+        savedConfig = null
+      }
+      let config = savedConfig || {
+        theme: 'light',
+        avatar: 'assets/images/furtiveninja/furtiveninja3.jpg',
+        welcome: 'Bienvenido a Furtive Apk'
+      };
+
+      function limitLength(input, max) {
+        if (input.value.length > max) input.value = input.value.slice(0, max)
+      }
+
+      function toggleHora(enable) {
+        const hh = document.getElementById('hora-hh'),
+          mm = document.getElementById('hora-mm');
+        if (enable) {
+          hh.disabled = false;
+          mm.disabled = false;
+          hh.focus()
+        } else {
+          hh.disabled = true;
+          mm.disabled = true;
+          hh.value = '';
+          mm.value = ''
+        }
+      }
+
+      function toggleConfig() {
+        const modal = document.getElementById('config-modal');
+        modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+        if (modal.style.display === 'block') {
+          document.getElementById('config-avatar').value = config.avatar === 'assets/images/furtiveninja/furtiveninja3.jpg' ? '' : config.avatar;
+          document.getElementById('config-welcome').value = config.welcome || ''
+        }
+      }
+
+      function setTheme(theme) {
+        config.theme = theme;
+        if (theme === 'dark') document.body.classList.add('dark-mode');
+        else document.body.classList.remove('dark-mode');
+        localStorage.setItem('config', JSON.stringify(config))
+      }
+
+      function selectConfigAvatar(src) {
+        document.getElementById('config-avatar').value = src;
+        document.querySelector('.user-avatar').src = src;
+      }
+
+      function saveConfigChanges() {
+        const url = document.getElementById('config-avatar').value.trim(),
+          welcomeText = document.getElementById('config-welcome').value.trim();
+        config.avatar = url || 'assets/images/furtiveninja/furtiveninja3.jpg';
+        config.welcome = welcomeText || 'Bienvenido a Furtive Apk';
+        localStorage.setItem('config', JSON.stringify(config));
+        document.querySelector('.user-avatar').src = config.avatar;
+        document.querySelector('.user-name').textContent = config.welcome;
+        toggleConfig()
+      }
+      async function openDB() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = e => {
+            const d = e.target.result;
+            if (!d.objectStoreNames.contains(STORE_SENDERS)) d.createObjectStore(STORE_SENDERS, {
+              keyPath: 'id',
+              autoIncrement: true
+            });
+            if (!d.objectStoreNames.contains(STORE_RECEIVERS)) d.createObjectStore(STORE_RECEIVERS, {
+              keyPath: 'id',
+              autoIncrement: true
+            })
+          };
+          req.onsuccess = e => {
+            db = e.target.result;
+            resolve(db)
+          };
+          req.onerror = () => reject(req.error)
+        })
+      }
+      async function addItem(storeName, data) {
+        await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readwrite'),
+            store = tx.objectStore(storeName),
+            req = data.id ? store.put(data) : store.add(data);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+          tx.onerror = () => reject(tx.error)
+        })
+      }
+      async function deleteItem(storeName, id) {
+        if (!confirm('¿Eliminar este perfil?')) return;
+        await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error)
+        }).then(() => {
+          if (storeName === STORE_SENDERS && selectedSenderId === id) selectedSenderId = null;
+          if (storeName === STORE_RECEIVERS && selectedReceiverId === id) selectedReceiverId = null;
+          loadLists()
+        }).catch(() => alert('No se pudo borrar'))
+      }
+      async function getItem(storeName, id) {
+        await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readonly'),
+            req = tx.objectStore(storeName).get(id);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error)
+        })
+      }
+      async function getAll(storeName) {
+        await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readonly'),
+            req = tx.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error)
+        })
+      }
+      document.addEventListener('DOMContentLoaded', () => {
+        loadLists();
+        setTheme(config.theme || 'light');
+        document.querySelector('.user-avatar').src = config.avatar || 'assets/images/furtiveninja/furtiveninja3.jpg';
+        document.querySelector('.user-name').textContent = config.welcome || 'Bienvenido a Furtive Apk'
+      });
+
+      function normalize(v) {
+        return (v || '').toString().toLowerCase().trim()
+      }
+
+      function orderProfiles(items) {
+        return [...items].sort((a, b) => {
+          const af = a.favorite ? 1 : 0,
+            bf = b.favorite ? 1 : 0;
+          if (af !== bf) return bf - af;
+          const an = normalize(a.name || a.nombre1 || a.alias || a.etiqueta),
+            bn = normalize(b.name || b.nombre1 || b.alias || b.etiqueta);
+          return an.localeCompare(bn)
+        })
+      }
+
+      function clearSearch(id) {
+        document.getElementById(id).value = '';
+        loadLists()
+      }
+      async function loadLists() {
+        const [senders, receivers] = await Promise.all([getAll(STORE_SENDERS), getAll(STORE_RECEIVERS)]);
+        if (selectedSenderId && !senders.some(s => s.id === selectedSenderId)) selectedSenderId = null;
+        if (selectedReceiverId && !receivers.some(r => r.id === selectedReceiverId)) selectedReceiverId = null;
+        const sf = normalize(document.getElementById('sender-search').value),
+          rf = normalize(document.getElementById('receiver-search').value);
+        const filteredSenders = senders.filter(s => {
+          const txt = [s.name, s.cuit, s.cbu, s.balance, s.motivo].map(normalize).join(' ');
+          return !sf || txt.includes(sf)
+        });
+        const filteredReceivers = receivers.filter(r => {
+          const txt = [r.etiqueta, r.nombre1, r.nombre2, r.alias, r.cbu, r.cuit, r.cuenta, r.tipo, r.tresCod].map(normalize).join(' ');
+          return !rf || txt.includes(rf)
+        });
+        renderList('sender-list', orderProfiles(filteredSenders), 'sender');
+        renderList('receiver-list', orderProfiles(filteredReceivers), 'receiver');
+        checkStartButton()
+      }
+
+      function renderList(containerId,items,type){
+        const container=document.getElementById(containerId);
+        container.innerHTML='';
+
+        if(!items||items.length===0){
+          const msg=type==='sender'?'No hay perfiles de envío':'No hay perfiles de recepción';
+          container.innerHTML=`<div class="empty-box">${msg}</div>`;
+          return;
+        }
+
+        items.forEach(profile=>{
+          const div=document.createElement('div');
+          div.className=`profile-card ${isSelected(type,profile.id)?'selected':''}`;
+
+          div.onclick=e=>{
+            if(e.target.tagName!=='BUTTON'&&e.target.closest('button')==null){
+              selectProfile(type,profile.id);
+            }
+          };
+
+          const avatarSrc=(type==='receiver'&&profile.image&&profile.image!=='no')
+            ? profile.image
+            : (profile.avatar
+              ? `assets/images/avatares/${profile.avatar}`
+              : (type==='sender'
+                ? 'assets/images/users/userenvia.png'
+                : 'assets/images/users/userrecibe.png'));
+
+          const tagClass = isSelected(type, profile.id) ? 'tag-green' : 'tag-white';
+          let infoHTML='';
+
+          if(type==='sender'){
+            infoHTML=`
+              <div class="profile-info">
+                <div class="profile-text">
+                  <span><span class="tag ${isSelected(type, profile.id) ? 'tag-green' : 'tag-white'}">${profile.etiqueta && profile.etiqueta.trim() ? profile.etiqueta : 'yo'}</span></span>
+                  <strong>${profile.name||'N/A'}</strong>
+                  <span>CUIT: ${profile.cuit||'N/A'}</span>
+                </div>
+              </div>`;
+          }else{
+            infoHTML=`
+              <div class="profile-info">
+                <img src="${avatarSrc}" class="profile-avatar"
+                    onerror="this.src='https://via.placeholder.com/48'" alt="Avatar">
+                <div class="profile-text">
+                  <span class="tag ${tagClass}">${profile.etiqueta||'cuenta real'}</span>
+                  <strong>${profile.nombre1||'N/A'}</strong>
+                  <span>Alias: ${profile.alias||'N/A'}</span>
+                  <span>${profile.cuenta || ''}</span>
+                </div>
+              </div>`;
+          }
+
+          div.innerHTML=`
+            ${infoHTML}
+            <div class="profile-actions" style="flex-direction:column;align-items:flex-end;gap:6px;">
+              <div style="display:flex;gap:8px;">
+                <button class="action-btn fav-btn" onclick="toggleFavorite('${type}', ${profile.id}); event.stopPropagation();" title="Favorito">
+                  <i class="fa-solid fa-star" style="color:${profile.favorite?'#ffdf4d':'#9aa0a6'};"></i>
+                </button>
+                <button class="action-btn dup-btn" onclick="duplicateProfile('${type}', ${profile.id}); event.stopPropagation();" title="Duplicar">
+                  <i class="fa-solid fa-copy" style="color:#8fd63f;"></i>
+                </button>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="action-btn edit-btn" onclick="editProfile('${type}', ${profile.id}); event.stopPropagation();" title="Editar">
+                  <i class="fa-solid fa-pen" style="color:#7fb8ff;"></i>
+                </button>
+                <button class="action-btn delete-btn" onclick="deleteItem('${type==='sender'?STORE_SENDERS:STORE_RECEIVERS}', ${profile.id}); event.stopPropagation();" title="Borrar">
+                  <i class="fa-solid fa-trash-alt" style="color:#ff6a61;"></i>
+                </button>
+              </div>
+            </div>`;
+
+          container.appendChild(div);
+        });
+      }
+
+      function isSelected(type, id) {
+        return type === 'sender' ? selectedSenderId === id : selectedReceiverId === id
+      }
+
+      function selectProfile(type, id) {
+        if (type === 'sender') selectedSenderId = id;
+        else selectedReceiverId = id;
+        loadLists()
+      }
+
+      function checkStartButton() {
+        const info = document.getElementById('selection-info'),
+          buttons = document.getElementById('mode-buttons'),
+          ready = !!selectedSenderId && !!selectedReceiverId;
+        if (ready) {
+          info.classList.add('hidden');
+          buttons.classList.remove('hidden')
+        } else {
+          info.classList.remove('hidden');
+          buttons.classList.add('hidden')
+        }
+      }
+      async function toggleFavorite(type, id) {
+        const store = type === 'sender' ? STORE_SENDERS : STORE_RECEIVERS,
+          data = await getItem(store, id);
+        if (!data) return;
+        data.favorite = !data.favorite;
+        await addItem(store, data);
+        loadLists()
+      }
+      async function duplicateProfile(type, id) {
+        const store = type === 'sender' ? STORE_SENDERS : STORE_RECEIVERS,
+          data = await getItem(store, id);
+        if (!data) return;
+        const copy = JSON.parse(JSON.stringify(data));
+        delete copy.id;
+        copy.favorite = false;
+        await addItem(store, copy);
+        loadLists()
+      }
+
+      function onlyDigits(v) {
+        return (v || '').toString().replace(/\D/g, '');
+      }
+
+      function stripAccents(s) {
+        return (s || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      // function formatNameLastFirst(fullName) {
+      //   const parts = cleanAliasBase(fullName).split(' ').filter(Boolean);
+      //   if (parts.length <= 1) return capitalizeWords(fullName);
+      //   const first = parts.shift();
+      //   return capitalizeWords([...parts, first].join(' '));
+      // }
+
+      function formatearNombreDNI(nombreCompleto) {
+        if (!nombreCompleto) return '';
+        const partes = nombreCompleto.trim().split(/\s+/);
+        if (partes.length < 2) return capitalizeWords(nombreCompleto);
+
+        const apellido = partes[0];
+        const nombres = partes.slice(1).join(' ');
+
+        const nombresCap = nombres
+          .split(' ')
+          .map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())
+          .join(' ');
+
+        const apellidoCap = apellido.charAt(0).toUpperCase() + apellido.slice(1).toLowerCase();
+
+        return `${nombresCap} ${apellidoCap}`;
+      }
+
+      function generate22Digits() {
+        const n = Math.floor(1000000000000000 + Math.random() * 9000000000000000).toString();
+        return ('000000' + n).slice(0, 22);
+      }
+
+      function generateAlias(fullName) {
+        const clean = cleanAliasBase(fullName);
+        const parts = clean.split(' ').filter(Boolean);
+        if (!parts.length) return 'alias32';
+
+        const base = parts.join('').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const num = Math.floor(10 + Math.random() * 90);
+
+        return (base.slice(0, 12) + num).slice(0, 20);
+      }
+
+      function capitalizeWords(text) {
+        return (text || '')
+          .toString()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .split(/\s+/)
+          .filter(Boolean)
+          .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+          .join(' ');
+      }
+
+      function cleanAliasBase(text) {
+        return (text || '')
+          .toString()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-zA-Z0-9.\s]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function formatNameLastFirst(fullName) {
+        const parts = cleanAliasBase(fullName).split(' ').filter(Boolean);
+        if (parts.length <= 1) return capitalizeWords(fullName);
+        const last = parts.pop();
+        return capitalizeWords([...parts, last].join(' '));
+      }
+
+      async function buscarDni(tipo) {
+        const input = document.getElementById(tipo + '-dni');
+        const btn = document.getElementById(tipo + '-buscar-btn');
+        const status = document.getElementById(tipo + '-status');
+        const dni = onlyDigits(input.value);
+
+        if (!/^\d{7,8}$/.test(dni)) {
+          status.textContent = 'DNI inválido';
+          status.className = 'dni-status error';
+          return;
+        }
+
+        btn.disabled = true;
+        status.textContent = 'Buscando...';
+        status.className = 'dni-status buscando';
+
+        try {
+          // const res = await fetch(`buscar_dni.php?dni=${encodeURIComponent(dni)}`);
+          // const res = await fetch(`/api/buscar_dni_2?dni=${encodeURIComponent(dni)}`);
+          const res = await fetch(`/api/buscar_dni?dni=${encodeURIComponent(dni)}`);
+          const data = await res.json();
+
+          if (data.error) {
+            status.textContent = data.error;
+            status.className = 'dni-status error';
+            return;
+          }
+
+          const nombreOriginal = (data.nombre || '').trim();
+          const nombreFormateado = formatearNombreDNI(nombreOriginal);
+          const cuitSinGuiones = onlyDigits(data.cuit || data.cuil || '');
+
+          if (tipo === 'sender') {
+            document.getElementById('sender-name').value = nombreFormateado;
+            document.getElementById('sender-cuit').value = cuitSinGuiones;
+            document.getElementById('sender-cbu').value = generate22Digits();
+            status.textContent = 'Remitente cargado';
+          } else {
+            document.getElementById('receiver-name').value = nombreFormateado;
+            document.getElementById('receiver-name2').value = nombreFormateado;
+            // document.getElementById('receiver-alias').value = generateAlias(nombreOriginal);
+            document.getElementById('receiver-alias').value = generateAlias(nombreFormateado);
+            document.getElementById('receiver-cuit').value = cuitSinGuiones;
+            document.getElementById('receiver-cbu').value = generate22Digits();
+            status.textContent = 'Destinatario cargado';
+          }
+
+          status.className = 'dni-status ok';
+        } catch (e) {
+          status.textContent = 'Error consultando DNI';
+          status.className = 'dni-status error';
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      function openSenderForm() {
+        document.getElementById('sender-form-title').textContent = 'Nuevo Remitente';
+        document.getElementById('sender-id').value = '';
+        document.getElementById('sender-dni').value = '';
+        document.getElementById('sender-etiqueta').value = '';
+        document.getElementById('sender-name').value = '';
+        document.getElementById('sender-cuit').value = '';
+        document.getElementById('sender-cbu').value = '';
+        document.getElementById('sender-balance').value = '500000';
+        document.getElementById('sender-motivo').value = 'varios';
+        toggleHora(false);
+        showForm('sender');
+      }
+
+      function resetReceiverWalletUI() {
+        document.getElementById('wallet-select').classList.remove('hidden');
+        document.getElementById('wallet-select').value = 'Mercado Pago';
+        document.getElementById('receiver-wallet-custom').classList.add('hidden');
+        document.getElementById('receiver-wallet-custom').value = '';
+        document.getElementById('wallet-toggle-btn').textContent = 'Otro'
+      }
+
+      function toggleWalletMode() {
+        const select = document.getElementById('wallet-select'),
+          custom = document.getElementById('receiver-wallet-custom'),
+          btn = document.getElementById('wallet-toggle-btn');
+        if (custom.classList.contains('hidden')) {
+          select.classList.add('hidden');
+          custom.classList.remove('hidden');
+          btn.textContent = 'Lista';
+          custom.focus()
+        } else {
+          custom.classList.add('hidden');
+          custom.value = '';
+          select.classList.remove('hidden');
+          btn.textContent = 'Otro'
+        }
+      }
+
+      function getReceiverWalletValue() {
+        const custom = document.getElementById('receiver-wallet-custom').value.trim(),
+          select = document.getElementById('wallet-select').value.trim();
+        return custom || select || 'Mercado Pago'
+      }
+
+      function openReceiverForm() {
+        document.getElementById('receiver-form-title').textContent = 'Nuevo Destinatario';
+        document.getElementById('receiver-id').value = '';
+        document.getElementById('receiver-dni').value = '';
+        document.getElementById('receiver-cod').value = '644';
+        document.getElementById('receiver-etiqueta').value = '';
+        document.getElementById('receiver-name').value = '';
+        document.getElementById('receiver-name2').value = '';
+        document.getElementById('receiver-alias').value = '';
+        document.getElementById('receiver-cbu').value = '';
+        document.getElementById('receiver-cuit').value = '';
+        resetReceiverWalletUI();
+        document.getElementById('receiver-type').value = 'Cuenta digital';
+        document.getElementById('receiver-image').value = 'no';
+        showForm('receiver');
+      }
+      async function editProfile(type, id) {
+        if (type === 'sender') {
+          const data = await getItem(STORE_SENDERS, id);
+          if (!data) return;
+          document.getElementById('sender-form-title').textContent = 'Editar Remitente';
+          document.getElementById('sender-id').value = data.id;
+          document.getElementById('sender-etiqueta').value = data.etiqueta || '';
+          document.getElementById('sender-name').value = data.name || '';
+          document.getElementById('sender-cuit').value = data.cuit || '';
+          document.getElementById('sender-dni').value = (data.cuit || '').replace(/\D/g, '').slice(2, 10);
+          document.getElementById('sender-cbu').value = data.cbu || '';
+          document.getElementById('sender-balance').value = data.balance || '';
+          document.getElementById('sender-motivo').value = data.motivo || '';
+          if (data.horaPersonalizada) {
+            toggleHora(true);
+            document.getElementById('hora-hh').value = data.horaHH || '';
+            document.getElementById('hora-mm').value = data.horaMM || ''
+          } else toggleHora(false);
+          showForm('sender')
+        } else {
+          const data = await getItem(STORE_RECEIVERS, id);
+          if (!data) return;
+          document.getElementById('receiver-form-title').textContent = 'Editar Destinatario';
+          document.getElementById('receiver-id').value = data.id;
+          document.getElementById('receiver-cod').value = data.tresCod || '644';
+          document.getElementById('receiver-etiqueta').value = data.etiqueta || '';
+          document.getElementById('receiver-name').value = data.nombre1 || '';
+          document.getElementById('receiver-name2').value = data.nombre2 || '';
+          document.getElementById('receiver-alias').value = data.alias || '';
+          document.getElementById('receiver-cbu').value = data.cbu || '';
+          document.getElementById('receiver-cuit').value = data.cuit || '';
+          document.getElementById('receiver-dni').value = (data.cuit || '').replace(/\D/g, '').slice(2, 10);
+          document.getElementById('receiver-type').value = data.tipo || '';
+          document.getElementById('receiver-image').value = data.image || 'no';
+          resetReceiverWalletUI();
+          const walletValue = (data.cuenta || '').trim(),
+            select = document.getElementById('wallet-select'),
+            custom = document.getElementById('receiver-wallet-custom'),
+            optionValues = Array.from(select.options).map(opt => opt.value.toLowerCase());
+          if (walletValue && optionValues.includes(walletValue.toLowerCase())) select.value = Array.from(select.options).find(opt => opt.value.toLowerCase() === walletValue.toLowerCase()).value;
+          else if (walletValue) {
+            select.classList.add('hidden');
+            custom.classList.remove('hidden');
+            custom.value = walletValue;
+            document.getElementById('wallet-toggle-btn').textContent = 'Lista'
+          }
+          showForm('receiver')
+        }
+      }
+
+      function showForm(type) {
+        document.getElementById('view-main').classList.add('hidden');
+        document.getElementById(`view-${type}-form`).classList.remove('hidden')
+      }
+
+      function hideForms() {
+        document.querySelectorAll('[id^="view-"]').forEach(view => view.classList.add('hidden'));
+        document.getElementById('view-main').classList.remove('hidden')
+      }
+      async function saveSender() {
+        const id = document.getElementById('sender-id').value,
+          horaHH = document.getElementById('hora-hh').value,
+          horaMM = document.getElementById('hora-mm').value,
+          horaActiva = !document.getElementById('hora-hh').disabled;
+        const data = {
+          etiqueta: document.getElementById('sender-etiqueta').value.trim(),
+          name: document.getElementById('sender-name').value.trim(),
+          cuit: document.getElementById('sender-cuit').value.trim(),
+          cbu: document.getElementById('sender-cbu').value.trim(),
+          balance: document.getElementById('sender-balance').value.trim(),
+          motivo: document.getElementById('sender-motivo').value.trim(),
+          horaPersonalizada: horaActiva,
+          horaHH: horaActiva ? horaHH : null,
+          horaMM: horaActiva ? horaMM : null,
+          favorite: false
+        };
+        if (id) data.id = parseInt(id);
+        if (!data.name) return alert('Nombre requerido');
+        await addItem(STORE_SENDERS, data);
+        hideForms();
+        loadLists()
+      }
+      async function saveReceiver() {
+        const id = document.getElementById('receiver-id').value;
+        const data = {
+          etiqueta: document.getElementById('receiver-etiqueta').value.trim(),
+          nombre1: document.getElementById('receiver-name').value.trim(),
+          nombre2: document.getElementById('receiver-name2').value.trim(),
+          alias: document.getElementById('receiver-alias').value.trim(),
+          cbu: document.getElementById('receiver-cbu').value.trim(),
+          cuit: document.getElementById('receiver-cuit').value.trim(),
+          cuenta: getReceiverWalletValue(),
+          tipo: document.getElementById('receiver-type').value.trim(),
+          tresCod: document.getElementById('receiver-cod').value.trim(),
+          image: document.getElementById('receiver-image').value.trim(),
+          favorite: false
+        };
+        if (id) data.id = parseInt(id);
+        if (!data.nombre1) return alert('Nombre requerido');
+        await addItem(STORE_RECEIVERS, data);
+        hideForms();
+        loadLists()
+      }
+
+      function buildQuery(sender, receiver, mode) {
+        let horaFinal = 'Actual';
+        if (sender.horaPersonalizada && sender.horaHH && sender.horaMM) horaFinal = `${sender.horaHH}:${sender.horaMM}`;
+        const parts = [`RemiNombre=${encodeURIComponent(sender.name||'')}`, `RemiCuit=${encodeURIComponent(sender.cuit||'')}`, `RemiCbu=${encodeURIComponent(sender.cbu||'')}`, `RemiSaldo=${encodeURIComponent(sender.balance||'0')}`, `RemiMotivo=${encodeURIComponent(sender.motivo||'')}`, `DestiNombre1=${encodeURIComponent(receiver.nombre1||'')}`, `DestiNombre2=${encodeURIComponent(receiver.nombre2||'')}`, `DestiAlias=${encodeURIComponent(receiver.alias||'')}`, `DestiCbuDest=${encodeURIComponent(receiver.cbu||'')}`, `DestiCuit=${encodeURIComponent(receiver.cuit||'')}`, `DestiCuenta=${encodeURIComponent(receiver.cuenta||'')}`, `DestiTipo=${encodeURIComponent(receiver.tipo||'')}`, `DestiImagen=${encodeURIComponent(receiver.image||'no')}`, `TresCod=${encodeURIComponent(receiver.tresCod||'644')}`, `hora=${encodeURIComponent(horaFinal)}`];
+        if (mode === 'rapido') parts.push(`theme=${encodeURIComponent(config.theme||'light')}`);
+        else parts.push(`modo=${encodeURIComponent(mode)}`, `monto=0`);
+        return parts.join('&')
+      }
+      async function showPreview(mode = 'furtive') {
+        const [senders, receivers] = await Promise.all([getAll(STORE_SENDERS), getAll(STORE_RECEIVERS)]);
+        const sender = senders.find(s => s.id === selectedSenderId),
+          receiver = receivers.find(r => r.id === selectedReceiverId);
+        if (!sender || !receiver) {
+          alert('Selecciona quién envía y quién recibe');
+          return
+        }
+        pendingTransfer = { mode, senderId: sender.id, receiverId: receiver.id };
+        const hora = sender.horaPersonalizada && sender.horaHH && sender.horaMM ? `${sender.horaHH}:${sender.horaMM}` : 'Actual';
+
+        document.getElementById('preview-body').innerHTML = `
+          <div style="display:grid;gap:10px;">
+            <div><strong>Modo:</strong> ${mode.toUpperCase()}</div>
+            <div><strong>Envia:</strong> ${sender.name || 'N/A'}</div>
+            <div><strong>Recibe:</strong> ${receiver.nombre1 || 'N/A'}</div>
+            <div><strong>Alias:</strong> ${receiver.alias || 'N/A'}</div>
+            <div><strong>Hora:</strong> ${hora}</div>
+            <div><strong>Compañía:</strong> ${receiver.cuenta || 'N/A'}</div>
+            <div><strong>Tipo:</strong> ${receiver.tipo || 'N/A'}</div>
+          </div>`;
+        document.getElementById('preview-modal').style.display = 'block';
+      }
+
+      function closePreview() {
+        document.getElementById('preview-modal').style.display = 'none';
+        pendingTransfer = null
+      }
+      async function confirmTransfer() {
+        if (!pendingTransfer) return;
+        const mode = pendingTransfer.mode,
+          senderId = pendingTransfer.senderId,
+          receiverId = pendingTransfer.receiverId;
+        const [senders, receivers] = await Promise.all([getAll(STORE_SENDERS), getAll(STORE_RECEIVERS)]);
+        const sender = senders.find(s => s.id === senderId),
+          receiver = receivers.find(r => r.id === receiverId);
+        if (!sender || !receiver) {
+          alert('Selecciona nuevamente los perfiles');
+          closePreview();
+          return
+        }
+        const query = buildQuery(sender, receiver, mode);
+        closePreview();
+        hideForms();
+        setTimeout(() => {
+          window.location.href = mode === 'rapido' ? `modorapido/modorapido.html?${query}` : `modofurtive/remi/desti/htmlModerna/index.html?${query}`
+        }, 120)
+      }
+      async function startTransfer(mode = 'furtive') {
+        await showPreview(mode)
+      }
+
+      function irDirectoMovimientos() {
+        const params = new URLSearchParams({
+          RemiNombre: 'Oscar Adrian Perez',
+          RemiCuit: '20-20116694-3',
+          RemiCbu: '0000003187259017188406',
+          RemiSaldo: '500.000',
+          RemiMotivo: 'varios',
+          DestiNombre1: 'Rosana Norma Beatriz Orozco',
+          DestiNombre2: 'Rosana Norma Beatriz Orozco',
+          DestiAlias: 'Orozcorosana',
+          DestiCbuDest: '0000006372248041825266',
+          DestiCuit: '27-20116643-3',
+          DestiCuenta: 'Mercado Pago',
+          DestiTipo: 'Cuenta digital',
+          DestiImagen: 'no',
+          monto: '0',
+          hora: 'Actual',
+          TresCod: '644'
+        });
+
+        window.location.href = `modofurtive/remi/desti/htmlModerna/movimientos/movimientos.html?${params.toString()}`;
+      }
+
+      async function exportProfiles() {
+        const [senders, receivers] = await Promise.all([
+          getAll(STORE_SENDERS),
+          getAll(STORE_RECEIVERS)
+        ]);
+
+        const payload = {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          senders,
+          receivers
+        };
+
+        document.getElementById('manual-json').value = JSON.stringify(payload, null, 2);
+        openManualIO();
+      }
+
+      async function copyManualExport() {
+        await exportProfiles();
+        const txt = document.getElementById('manual-json');
+        txt.select();
+        txt.setSelectionRange(0, 999999);
+        document.execCommand('copy');
+        showStatus('Copiado');
+      }
+
+      function clearManualJson() {
+        const txt = document.getElementById('manual-json');
+        txt.value = '';
+        txt.focus();
+      }
+
+      async function loadCurrentJson() {
+        const [senders, receivers] = await Promise.all([
+          getAll(STORE_SENDERS),
+          getAll(STORE_RECEIVERS)
+        ]);
+
+        const payload = {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          senders,
+          receivers
+        };
+
+        document.getElementById('manual-json').value = JSON.stringify(payload, null, 2);
+        showStatus('JSON cargado');
+      }
+
+      async function importManualJSON() {
+        const txt = document.getElementById('manual-json').value.trim();
+        if (!txt) return showStatus('Pega primero un JSON', 'error');
+
+        let data;
+        try {
+          data = JSON.parse(txt);
+        } catch (e) {
+          showStatus('JSON inválido', 'error');
+          return;
+        }
+
+        if (!confirm('¿Importar este JSON?')) return;
+
+        await openDB();
+        const tx1 = db.transaction(STORE_SENDERS, 'readwrite');
+        const st1 = tx1.objectStore(STORE_SENDERS);
+        const tx2 = db.transaction(STORE_RECEIVERS, 'readwrite');
+        const st2 = tx2.objectStore(STORE_RECEIVERS);
+
+        (data.senders || []).forEach(item => {
+          const copy = { ...item };
+          if (copy.id) st1.put(copy);
+          else st1.add(copy);
+        });
+
+        (data.receivers || []).forEach(item => {
+          const copy = { ...item };
+          if (copy.id) st2.put(copy);
+          else st2.add(copy);
+        });
+
+        await Promise.all([
+          new Promise(r => tx1.oncomplete = r),
+          new Promise(r => tx2.oncomplete = r)
+        ]);
+
+        loadLists();
+        showStatus('Importado');
+      }
+
+      async function importProfiles(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const text = await file.text();
+        document.getElementById('manual-json').value = text;
+        document.getElementById('manual-json-box').classList.remove('hidden');
+        event.target.value = '';
+      }
+
+      function showStatus(message, type = 'ok') {
+        const bar = document.getElementById('status-msg');
+        bar.textContent = message;
+        bar.style.display = 'block';
+        bar.style.background = type === 'error' ? '#dc2626' : '#1f2937';
+        clearTimeout(window.__statusTimer);
+        window.__statusTimer = setTimeout(() => {
+          bar.style.display = 'none';
+        }, 2200);
+      }
+
+      function openManualIO() {
+        document.getElementById('view-main').classList.add('hidden');
+        document.getElementById('view-sender-form').classList.add('hidden');
+        document.getElementById('view-receiver-form').classList.add('hidden');
+        document.getElementById('view-manual').classList.remove('hidden');
+      }
+
+      function hideForms() {
+        document.querySelectorAll('.view-container').forEach(view => view.classList.add('hidden'));
+        document.getElementById('view-main').classList.remove('hidden');
+      }
+    </script>
+    <div id="status-msg" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#1f2937;color:#fff;padding:10px 14px;border-radius:12px;font-size:14px;font-weight:700;display:none;z-index:2000;box-shadow:0 8px 18px rgba(0,0,0,.18);"></div>
+  </body>
+</html>

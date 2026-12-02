@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Furtive APK Impact - Furtive Hermes</title>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#FFFFFF">
+  
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="/assets/images/favicon/launcher_icon.png">
+  <link rel="apple-touch-icon" href="/assets/images/favicon/launcher_icon.png">
+  
+  <!-- iOS Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Furtive APK Impact">
+  
+  <!-- Navegador Modo Claro -->
+  <meta name="color-scheme" content="light">
+
+  <link rel="preload"
+        href="assets/animation/Animation.json"
+        as="fetch"
+        crossorigin="anonymous">
+
+  <script src="assets/scripts/js/lottie.min.js"></script>
+  <script src="https://kit.fontawesome.com/67821f8363.js" crossorigin="anonymous"></script>
+
+  <style>
+    *{
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body{
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    body{
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        linear-gradient(rgba(0,0,0,0.18), rgba(0,0,0,0.58)),
+        #050505 center center / cover no-repeat;
+      background-color: #050505;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transition: background-image 0.5s ease-in-out;
+    }
+
+    body::before{
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(143, 255, 0, 0.08), transparent 22%),
+        radial-gradient(circle at 50% 72%, rgba(255, 0, 0, 0.08), transparent 32%);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity .35s ease;
+    }
+
+    body.show-main-bg::before{
+      opacity: 1;
+    }
+
+    .app{
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 56px 18px 34px;
+      text-align: center;
+      overflow: hidden;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity .35s ease;
+    }
+
+    .app.show{
+      opacity: 1;
+    }
+
+    .logo{
+      width: 100%;
+      margin-top: 64px;
+      display: flex;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .logo-shell{
+      width: min(92%, 330px);
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 18px;
+      border-radius: 22px;
+      border: 1.6px solid rgba(108, 255, 36, 0.45);
+      background: linear-gradient(
+        180deg,
+        rgba(19, 35, 18, 0.42) 0%,
+        rgba(7, 15, 8, 0.28) 100%
+      );
+      box-shadow:
+        0 0 0 1px rgba(145,255,68,0.08) inset,
+        0 0 18px rgba(86, 255, 0, 0.12),
+        0 10px 40px rgba(0,0,0,0.35);
+      backdrop-filter: blur(7px) saturate(125%);
+      -webkit-backdrop-filter: blur(7px) saturate(125%);
+    }
+
+    .logo-furtive{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.34em;
+      font-size: clamp(1.8rem, 6vw, 2.4rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      margin: 0;
+      text-transform: uppercase;
+      color: #53ff21;
+      text-shadow:
+        0 0 6px rgba(95,255,39,0.42),
+        0 0 18px rgba(95,255,39,0.18);
+    }
+
+    .logo-furtive .apk{
+      color: #73ff2e;
+    }
+
+    .logo-icon{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(2rem, 6vw, 2.5rem);
+      height: clamp(2rem, 6vw, 2.5rem);
+      flex-shrink: 0;
+      filter:
+        drop-shadow(0 0 6px rgba(99,255,0,0.55))
+        drop-shadow(0 0 18px rgba(99,255,0,0.2));
+    }
+
+    .shuriken{
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform-origin: center;
+    }
+
+    @keyframes spin-once{
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .shuriken.animate-once{
+      animation: spin-once 0.6s linear 5;
+      animation-play-state: paused;
+    }
+
+    .hero-area{
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      z-index: 2;
+      margin-top: 0;
+    }
+
+    #animation{
+      width: clamp(310px, 92vw, 430px);
+      height: clamp(310px, 92vw, 430px);
+      max-width: 100%;
+      margin: -6px auto 0;
+      z-index: 2;
+      filter:
+        drop-shadow(0 0 25px rgba(0,0,0,0.22))
+        drop-shadow(0 0 14px rgba(112,255,47,0.08));
+    }
+
+    .btn-area{
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 196px;
+      width: calc(100% - 36px);
+      display: flex;
+      justify-content: center;
+      z-index: 6;
+      pointer-events: auto;
+    }
+
+    .btn{
+      width: min(100%, 314px);
+      min-height: 60px;
+      border: none;
+      padding: 17px 28px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #6b7d38;
+      border-radius: 18px;
+      cursor: pointer;
+      white-space: nowrap;
+      background: #ffffff;
+      box-shadow:
+        0 0 0 1px rgba(157, 231, 92, 0.45) inset,
+        0 0 18px rgba(157, 231, 92, 0.55),
+        0 0 30px rgba(157, 231, 92, 0.15);
+      transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn i {
+      font-size: 0.9em;
+      color: #6b7d38;
+    }
+
+    .btn:hover{
+      transform: translateY(-1px);
+      filter: brightness(1.02);
+    }
+
+    .btn:active{
+      transform: scale(0.985);
+      filter: brightness(0.98);
+    }
+
+    .version-area{
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 26px;
+      width: calc(100% - 36px);
+      display: flex;
+      justify-content: center;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .version-pill{
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(110,255,35,0.18);
+      background: rgba(6, 12, 6, 0.58);
+      box-shadow:
+        0 8px 20px rgba(0,0,0,0.24),
+        0 0 18px rgba(95,255,39,0.08);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+    }
+
+    .version{
+      font-size: 13px;
+      color: #5dff2e;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-shadow: 0 0 10px rgba(93,255,46,0.18);
+    }
+
+    #splash-screen{
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #020200 url("assets/images/iconos/splash2.png") center center no-repeat;
+      background-size: contain;
+      z-index: 9999;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .35s ease, visibility 0s linear .35s;
+    }
+
+    #spinner-screen{
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #000000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9998;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s ease;
+    }
+
+    @keyframes spin-infinite{
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    #spinner-screen img{
+      width: 78px;
+      height: 78px;
+      display: block;
+      transform-origin: center;
+      animation: spin-infinite 2s linear infinite;
+      backface-visibility: hidden;
+      will-change: transform;
+      filter:
+        drop-shadow(0 0 10px rgba(74,255,33,0.45))
+        drop-shadow(0 0 24px rgba(74,255,33,0.18));
+    }
+
+    @media (max-width: 390px){
+      .app{
+        padding: 50px 14px 30px;
+      }
+
+      .logo{
+        margin-top: 72px;
+      }
+
+      .logo-shell{
+        min-height: 70px;
+        padding: 12px 14px;
+      }
+
+      #animation{
+        width: clamp(280px, 92vw, 360px);
+        height: clamp(280px, 92vw, 360px);
+        margin-top: -10px;
+      }
+
+      .btn-area{
+        bottom: 184px;
+      }
+
+      .btn{
+        min-height: 58px;
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="splash-screen"></div>
+
+  <div id="spinner-screen">
+    <img src="assets/images/iconos/shuriken-icon-lg2.png" alt="Cargando">
+  </div>
+
+  <div class="app" id="app">
+    <div class="logo">
+      <div class="logo-shell">
+        <h1 class="logo-furtive">
+          <span>FURTIVE</span>
+          <span class="logo-icon">
+            <img id="title-shuriken"
+                 class="shuriken animate-once"
+                 src="assets/images/iconos/shuriken-icon-lg2.png"
+                 alt="shuriken" />
+          </span>
+          <span class="apk">APK</span>
+        </h1>
+      </div>
+    </div>
+
+    <div class="hero-area">
+      <div id="animation"></div>
+    </div>
+
+    <div class="btn-area">
+      <button class="btn" onclick="goToLogin()">
+        <i class="fa-solid fa-play"></i> Iniciar Impact
+      </button>
+    </div>
+
+    <div class="version-area">
+      <div class="version-pill">
+        <div class="version">Furtive Impact Pro</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedBackground = "";
+
+
+    function goToLogin() {
+      if (selectedBackground) {
+        localStorage.setItem('fondo_login', selectedBackground);
+      }
+      window.location.href = 'login.html';
+    }
+
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const splash = document.getElementById('splash-screen');
+      const spinner = document.getElementById('spinner-screen');
+      const app = document.getElementById('app');
+      const titleShuriken = document.getElementById('title-shuriken');
+      const animationContainer = document.getElementById('animation');
+
+
+      const backgrounds = [
+        // Wallpapers locales (cuando los tengas en la carpeta assets)
+        "assets/images/wallpaperAndroid/fondo_pendiente.jpg",
+        "assets/images/wallpaperAndroid/da944e23738b48712f1a7ce43a4d315c.jpg",
+        "assets/images/wallpaperAndroid/moonlit-japanese-harbor-stockcake.jpg",
+        "assets/images/wallpaperAndroid/796ba4dfc06ebdfcded652f5ea43993a.jpg",       
+
+        // Wallpapers remotos (para pruebas i.pinimg.com images.stockcake.com i.ibb.co)
+        "https://i.pinimg.com/474x/01/24/e9/0124e9a94c14f8f3edbaeaabb866d9dd.jpg",
+        "https://i.pinimg.com/474x/30/6a/27/306a276a4b199321ad338f94c60d2a64.jpg",
+        "https://i.pinimg.com/736x/26/82/50/2682507773a0af734b0edd3baa6be201.jpg",
+        "https://i.pinimg.com/736x/b2/a2/69/b2a269ac5826b6394e288cd406abed94.jpg",
+        "https://i.pinimg.com/736x/d9/ab/8c/b107fca9425654ee306cee279d46d6f0.jpg",
+        "https://i.pinimg.com/474x/c9/3a/30/c93a30de5a835494ffc3deb1bf2e40ee.jpg",
+        "https://i.pinimg.com/474x/fc/5b/31/fc5b318f78c131556327a3fb35fcfec2.jpg",
+        
+        "https://i.pinimg.com/736x/b1/07/fc/b107fca9425654ee306cee279d46d6f0.jpg"
+
+        // "https://i.pinimg.com/736x/da/94/4e/da944e23738b48712f1a7ce43a4d315c.jpg",
+        // "https://images.stockcake.com/public/f/3/f/f3fb3522-0d8f-432b-9633-4436fa216645/moonlit-japanese-harbor-stockcake.jpg",
+        // "https://i.pinimg.com/474x/79/6b/a4/796ba4dfc06ebdfcded652f5ea43993a.jpg",
+        // "https://i.ibb.co/mF6ptQbG/billcipher.jpg"
+      ];
+
+
+      selectedBackground = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+
+
+      const bgImg = new Image();
+      bgImg.src = selectedBackground;
+
+
+      const applyBackground = () => {
+        document.body.style.background = `
+          linear-gradient(rgba(0,0,0,0.18), rgba(0,0,0,0.58)),
+          url("${selectedBackground}") center center / cover no-repeat
+        `;
+        document.body.style.backgroundColor = "#050505";
+      };
+
+
+      // 🦙 Carga de animación Lottie con estrategia fetch + fallback
+      fetch('./assets/animation/Animation.json', { mode: 'cors' })
+        .then(r => {
+          if (!r.ok) throw new Error(`HTTP ${r.status} al obtener el JSON`);
+          return r.json();
+        })
+        .then(animationData => {
+          if (window.lottie && animationContainer) {
+            lottie.loadAnimation({
+              container: animationContainer,
+              renderer: 'svg',
+              loop: true,
+              autoplay: true,
+              animationData,
+              rendererSettings: { progressiveLoad: true }
+            });
+          }
+        })
+        .catch(err => {
+          console.error('Error precargando animación (fetch):', err);
+
+          // 🔁 Fallback al método clásico con 'path' si el fetch falla
+          try {
+            if (window.lottie && animationContainer) {
+              lottie.loadAnimation({
+                container: animationContainer,
+                renderer: 'svg',
+                loop: true,
+                autoplay: true,
+                path: './assets/animation/Animation.json',
+                rendererSettings: { progressiveLoad: true }
+              });
+            }
+          } catch (e) {
+            console.error('Error cargando animación (fallback path):', e);
+          }
+        });
+
+
+      // Splash 4 s + fade 350 ms
+      setTimeout(() => {
+        spinner.style.opacity = '1';
+        spinner.style.pointerEvents = 'auto';
+
+        setTimeout(() => {
+          splash.style.opacity = '0';
+          splash.style.pointerEvents = 'none';
+
+          setTimeout(() => {
+            splash.style.visibility = 'hidden';
+          }, 350);
+        }, 80);
+      }, 4000);
+
+
+      // Spinner 1.5 s visible (4000 → 5500)
+      setTimeout(() => {
+        spinner.style.opacity = '0';
+
+        setTimeout(() => {
+          spinner.style.display = 'none';
+
+          const showApp = () => {
+            applyBackground();
+            document.body.classList.add('show-main-bg');
+            app.classList.add('show');
+
+            if (titleShuriken) {
+              titleShuriken.style.animationPlayState = 'running';
+            }
+
+            localStorage.setItem('fondo_login', selectedBackground);
+          };
+
+          if (bgImg.complete) {
+            showApp();
+          } else {
+            bgImg.onload = showApp;
+            bgImg.onerror = () => {
+              selectedBackground = "assets/images/wallpaperAndroid/fondo_pendiente.jpg";
+              applyBackground();
+              showApp();
+            };
+          }
+        }, 350);
+      }, 5500);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Modo Rápido - Furtive Hermes</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+  <script src="https://kit.fontawesome.com/67821f8363.js" crossorigin="anonymous"></script>
+
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    a, button, input, select, textarea, div, span {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus,
+    button:active,
+    a:focus,
+    a:active,
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    :root {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-2: #f7f8fa;
+      --text: #1e1f23;
+      --muted: #6b7280;
+      --line: rgba(0,0,0,0.08);
+      --green: #9be34f;
+      --green-strong: #84d63a;
+      --green-text: #7fd137;
+      --blue-soft: #9cc4f2;
+      --header: #eceff3;
+      --shadow: 0 10px 24px rgba(0,0,0,0.08);
+    }
+
+    body.dark-mode {
+      --bg: #24262b;
+      --surface: #4b4d52;
+      --surface-2: #53565b;
+      --text: #f3f4f6;
+      --muted: #d7dae0;
+      --line: rgba(255,255,255,0.12);
+      --green: #9ee259;
+      --green-strong: #92e24a;
+      --green-text: #bdf77f;
+      --blue-soft: #8eb7ea;
+      --header: #676a70;
+      --shadow: 0 10px 24px rgba(0,0,0,0.22);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      min-height: 100%;
+    }
+
+    body {
+      transition: background .25s ease, color .25s ease;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: 62px;
+      background: var(--header);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 1px 0 var(--line);
+    }
+
+    .back-btn {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--green-text);
+      font-size: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .topbar-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green-text);
+      letter-spacing: .01em;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 18px 16px 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .transfer-card {
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    .row-person {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 28px;
+      font-weight: 900;
+      color: #eef9e1;
+    }
+
+    .icon-send {
+      background: #8fd548;
+    }
+
+    .icon-receive {
+      background: #8eb4e0;
+    }
+
+    .person-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .person-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 3px;
+      font-weight: 700;
+    }
+
+    .person-name {
+      font-size: 18px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .person-date {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 700;
+      margin-left: 8px;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--line);
+      margin: 16px 0;
+    }
+
+    .amount-wrap {
+      margin-top: 24px;
+    }
+
+    .amount-label {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .amount-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      min-height: 96px;
+      display: flex;
+      align-items: center;
+      padding: 0 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .currency {
+      color: var(--green-text);
+      font-size: 33px;
+      font-weight: 900;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+
+    .amount-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #000;
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+    }
+
+    .amount-input::placeholder {
+      color: rgba(0, 0, 0, 0.45);
+    }
+
+    body.dark-mode .amount-box {
+      background: var(--surface);
+    }
+
+    body.dark-mode .currency {
+      color: var(--green-text);
+    }
+
+    body.dark-mode .amount-input {
+      color: #fff;
+    }
+
+    body.dark-mode .amount-input::placeholder {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .submit-wrap {
+      margin-top: 24px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 68px;
+      border: none;
+      border-radius: 18px;
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #6b7d38;
+      background: #ffffff;
+      box-shadow:
+        0 0 0 1px rgba(157, 231, 92, 0.45) inset,
+        0 0 18px rgba(157, 231, 92, 0.55),
+        0 0 30px rgba(157, 231, 92, 0.15);
+      transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.985);
+      filter: brightness(0.98);
+    }
+
+    .submit-btn:disabled {
+      opacity: 1;
+      cursor: wait;
+    }
+
+    .btn-label {
+      transition: opacity .15s ease;
+    }
+
+    .submit-btn.loading .btn-label {
+      opacity: 0;
+    }
+
+    .btn-spinner {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 32px;
+      height: 32px;
+      margin-left: -16px;
+      margin-top: -16px;
+      border-radius: 50%;
+      border: 3.5px solid rgba(0, 0, 0, 0.12);
+      border-top-color: #4b4f58;
+      border-right-color: #4b4f58;
+      animation: btn-spin .7s linear infinite;
+      display: inline-block;
+    }
+
+    body.dark-mode .btn-spinner {
+      border-color: rgba(255, 255, 255, 0.18);
+      border-top-color: #2f3136;
+      border-right-color: #2f3136;
+    }
+
+    @keyframes btn-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .success-box {
+      display: none;
+      min-height: calc(100vh - 62px);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 24px 18px 34px;
+    }
+
+    .success-box.show {
+      display: flex;
+    }
+
+    .success-animation {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 12px;
+    }
+
+    .success-title {
+      color: var(--green-text);
+      font-size: 26px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .success-text {
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 28px;
+    }
+
+    .back-home-btn {
+      width: 100%;
+      max-width: 360px;
+      height: 62px;
+      border-radius: 18px;
+      border: 2px solid rgba(157, 231, 92, 0.8);
+      background: transparent;
+      color: #dfffc1;
+      font-size: 18px;
+      font-weight: 800;
+      box-shadow: 0 0 16px rgba(157, 231, 92, 0.18);
+      cursor: pointer;
+    }
+
+    body:not(.dark-mode) .back-home-btn {
+      color: #65882d;
+      background: #fff;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 420px) {
+      .person-name {
+        font-size: 16px;
+      }
+
+      .amount-input {
+        font-size: 31px;
+      }
+
+      .currency {
+        font-size: 28px;
+      }
+
+      .submit-btn {
+        height: 64px;
+        font-size: 18px;
+      }
+
+      .success-animation {
+        width: 200px;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <button class="back-btn" onclick="goBack()" aria-label="Volver">
+        <i class="fa-solid fa-angle-left" aria-hidden="true"></i>
+      </button>
+      <div class="topbar-title">Modo Rápido</div>
+    </div>
+
+    <div id="main-screen" class="screen">
+      <div class="card transfer-card">
+        <div class="row-person">
+          <div class="icon-box icon-send">↑</div>
+
+          <div class="person-main">
+            <div class="person-label">Desde</div>
+            <div class="person-name" id="sender-name">Remitente</div>
+          </div>
+
+          <div class="person-date" id="transfer-date">--/--/----</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row-person">
+          <div class="icon-box icon-receive">↓</div>
+
+          <div class="person-main">
+            <div class="person-label">A</div>
+            <div class="person-name" id="receiver-name">Destinatario</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="amount-wrap">
+        <div class="amount-label">Importe a enviar</div>
+
+        <div class="amount-box">
+          <div class="currency">$</div>
+          <input
+            id="amount-input"
+            class="amount-input"
+            type="text"
+            inputmode="numeric"
+            placeholder="0"
+            autocomplete="off">
+        </div>
+      </div>
+
+      <div class="submit-wrap">
+        <button id="submit-btn" class="submit-btn" onclick="sendPayment()">
+          <span class="btn-label">ENVIAR</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="success-screen" class="success-box">
+      <div id="success-animation" class="success-animation"></div>
+      <div class="success-title">¡Pago enviado!</div>
+      <div class="success-text">La transferencia se ha realizado con éxito</div>
+      <button class="back-home-btn" onclick="goBack()">Volver</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    const data = {
+      remiNombre: params.get('RemiNombre') || '',
+      remiCuit: params.get('RemiCuit') || '',
+      remiCbu: params.get('RemiCbu') || '',
+      remiSaldo: params.get('RemiSaldo') || '0',
+      remiMotivo: params.get('RemiMotivo') || '',
+      destiNombre1: params.get('DestiNombre1') || '',
+      destiNombre2: params.get('DestiNombre2') || '',
+      destiAlias: params.get('DestiAlias') || '',
+      destiCbu: params.get('DestiCbuDest') || '',
+      destiCuit: params.get('DestiCuit') || '',
+      destiCuenta: params.get('DestiCuenta') || '',
+      destiTipo: params.get('DestiTipo') || '',
+      destiImagen: params.get('DestiImagen') || 'no',
+      tresCod: params.get('TresCod') || '644',
+      hora: params.get('hora') || 'Actual',
+      theme: params.get('theme') || 'light'
+    };
+
+    const amountInput = document.getElementById('amount-input');
+    const submitBtn = document.getElementById('submit-btn');
+    const btnSpinner = document.querySelector('.btn-spinner');
+    const mainScreen = document.getElementById('main-screen');
+    const successScreen = document.getElementById('success-screen');
+
+    function applyTheme() {
+      if (data.theme === 'dark') {
+        document.body.classList.add('dark-mode');
+      } else {
+        document.body.classList.remove('dark-mode');
+      }
+    }
+
+    function formatDateNow() {
+      const now = new Date();
+      const d = String(now.getDate()).padStart(2, '0');
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const y = now.getFullYear();
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatAmount(value) {
+      const digits = value.replace(/\D/g, '');
+      if (!digits) return '';
+      return new Intl.NumberFormat('es-AR').format(Number(digits));
+    }
+
+    function getNumericAmount() {
+      return amountInput.value.replace(/\D/g, '');
+    }
+
+    amountInput.addEventListener('input', () => {
+      const raw = getNumericAmount();
+      amountInput.value = raw ? formatAmount(raw) : '';
+    });
+
+    function renderData() {
+      document.getElementById('sender-name').textContent = data.remiNombre || 'Remitente';
+      document.getElementById('receiver-name').textContent = data.destiNombre1 || 'Destinatario';
+      document.getElementById('transfer-date').textContent = formatDateNow();
+    }
+
+    function loadSuccessAnimation() {
+      if (!window.lottie) return;
+
+      const container = document.getElementById('success-animation');
+      container.innerHTML = '';
+
+      lottie.loadAnimation({
+        container,
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        path: '../assets/animation/success.json'
+      });
+    }
+
+    function sendPayment() {
+      const amount = getNumericAmount();
+
+      if (!amount || Number(amount) <= 0) {
+        amountInput.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.classList.add('loading');
+      btnSpinner.classList.remove('hidden');
+
+      setTimeout(() => {
+        mainScreen.classList.add('hidden');
+        successScreen.classList.add('show');
+        loadSuccessAnimation();
+      }, 1400);
+    }
+
+    function goBack() {
+      history.back();
+    }
+
+    applyTheme();
+    renderData();
+  </script>
+</body>
+</html>
